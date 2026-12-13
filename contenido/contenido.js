@@ -1,11 +1,4 @@
 /* ============================================================
-   CONTENIDO DEL SITIO  -  Filomena Artesana
-   Aquí están todos los textos que puedes cambiar sin tocar el diseño.
-   Reglas para no dañar nada:
-   - Cambia solo lo que está entre comillas "así".
-   - No borres las comas ni las llaves { } [ ].
-   - Si necesitas unas comillas dentro de un texto, usa «estas» o 'estas'.
-   Las FOTOS no se ponen aquí: van en las carpetas de /imagenes (ver LEEME.md).
    ============================================================ */
 
 window.CONTENIDO = {
@@ -13,7 +6,7 @@ window.CONTENIDO = {
   /* ---------- Datos generales ---------- */
   sitio: {
     nombre: "Filomena Artesana",
-    whatsappNumero: "573164813541",          // con código de país, sin + ni espacios
+    whatsappNumero: "573164813541",          
     whatsappVisible: "316 481 3541",
     whatsappMensaje: "¡Hola Filomena Artesana! Quisiera cotizar una torta.",
     instagram: "filomenartesana",
@@ -106,11 +99,7 @@ window.CONTENIDO = {
   },
 
   /* ---------- Reseñas ----------
-     Agrega una por una, copiando el bloque { ... } y separándolo con coma.
-     texto: lo que dijo la persona (sin comillas, el sitio las pone).
-     nombre: cómo quiere aparecer.   detalle: la ocasión, por ejemplo "Torta de 9 años".
-     Pide permiso antes de publicar el nombre de una persona.
-     Mientras la lista esté vacía, la página muestra espacios de ejemplo. */
+  . */
   resenas: {
     titulo: "Reseñas",
     subtitulo: "lo que dicen de nosotros",
