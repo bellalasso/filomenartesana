@@ -93,7 +93,7 @@ window.CONTENIDO = {
     subtitulo: "una receta de familia",
     parrafos: [
       "Filomena Artesana es una repostería de Cali que nació del amor de una familia por reunirse alrededor de un buen postre.",
-      "Lleva el nombre de nuestra bisabuela, famosa por las tortas que hacía para la familia, y mantiene vivo ese legado cálido y casero.",
+      "Lleva el nombre de nuestra bisabuela, famosa por las tortas que hacía para la familia. De ella heredamos el amor por la cocina y ese sazón que hace que todo sepa a casa.",
       "Hoy seguimos esa tradición con el mismo cuidado: desde recetas clásicas de casa hasta tortas personalizadas que se convierten en el centro de tu celebración."
     ],
     frase: "Nació en casa y sigue en casa.",
@@ -117,6 +117,7 @@ window.CONTENIDO = {
     texto: "Mensajes de quienes ya celebraron con una torta de Filomena.",
     capturasTitulo: "Directo desde WhatsApp",
     lista: [
+      { texto: "Fue el éxito de la reunión y no quedó ni una migaja.", nombre: "Orfa Lasso", detalle: "Torta para tardear" },
       // { texto: "Aquí va lo que dijo la persona.", nombre: "Nombre", detalle: "Torta de 9 años" },
     ]
   }
