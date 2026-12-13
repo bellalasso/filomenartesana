@@ -93,8 +93,8 @@ window.CONTENIDO = {
     subtitulo: "una receta de familia",
     parrafos: [
       "Filomena Artesana es una repostería de Cali que nació del amor de una familia por reunirse alrededor de un buen postre.",
-      "Lleva el nombre de nuestra bisabuela, famosa por las tortas que hacía para la familia. De ella heredamos el amor por la cocina y ese sazón que hace que todo sepa a casa.",
-      "Hoy seguimos esa tradición con el mismo cuidado: desde recetas clásicas de casa hasta tortas personalizadas que se convierten en el centro de tu celebración."
+      "Lleva el nombre de nuestra bisabuela, famosa por las recetas que hacía para la familia. De ella heredamos el amor por la cocina y esa sazón que hace que todo sepa a casa.",
+      "Hoy seguimos esa tradición con el mismo cuidado: desde postres artesanales hasta tortas personalizadas que se convierten en el centro de tu celebración."
     ],
     frase: "Nació en casa y sigue en casa.",
     datos: [
