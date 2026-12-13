@@ -1,0 +1,7 @@
+Fuentes incluidas en este sitio (todas con licencia SIL Open Font License 1.1, que permite usarlas y distribuirlas libremente):
+
+- Lilita One, de Juan Montoreano
+- Montserrat, de Julieta Ulanovsky y colaboradores
+- Yellowtail, de Astigmatic
+
+Texto de la licencia: https://openfontlicense.org

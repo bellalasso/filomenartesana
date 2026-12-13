@@ -1,0 +1,588 @@
+/* ============================================================
+   FILOMENA ARTESANA  -  lógica del sitio
+   Este archivo arma las páginas con los textos de contenido/contenido.js
+   y las fotos listadas en data/imagenes.js. Normalmente no hace falta tocarlo.
+   ============================================================ */
+(() => {
+  'use strict';
+
+  const C = window.CONTENIDO || {};
+  const S = C.sitio || {};
+  const IMG = window.IMAGENES || {};
+  const pagina = document.body.dataset.pagina || 'inicio';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Utilidades ---------- */
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ruta = (r) => r.split('/').map(encodeURIComponent).join('/');
+  const mayus = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const limpiar = (t) => mayus(t.replace(/[-_]+/g, ' ').trim());
+  const leyenda = (r) => limpiar(r.split('/').pop().replace(/\.[^.]+$/, '').replace(/^\d{2,3}[-_.\s]+/, ''));
+  const slugify = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const wa = (msg) => `https://wa.me/${S.whatsappNumero}?text=${encodeURIComponent(msg || S.whatsappMensaje || '')}`;
+  const fotos = (clave) => IMG[clave] || [];
+  const subcarpetas = (base) =>
+    Object.keys(IMG)
+      .filter((k) => k.startsWith(base + '/') && !k.slice(base.length + 1).includes('/'))
+      .map((k) => ({ slug: k.slice(base.length + 1), titulo: limpiar(k.slice(base.length + 1)), fotos: IMG[k] }));
+
+  /* ---------- Íconos ---------- */
+  const ICONO_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+  const ICONO_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>';
+  const ICONO_CAMARA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.3-2h6l1.3 2h1.2A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg>';
+  const ICONO_PREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  const ICONO_SIG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+  const ICONO_CERRAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+
+  /* ---------- Fotos y espacios "Foto aquí" ---------- */
+  const placeholder = (carpeta, etiqueta = 'Foto aquí') =>
+    `<div class="foto-aqui" role="img" aria-label="${esc(etiqueta)}: pendiente de subir">${ICONO_CAMARA}<strong>${esc(etiqueta)}</strong><small>${esc(carpeta)}</small></div>`;
+  const imgTag = (r, alt, carpeta, prioridad = false) =>
+    `<img src="${ruta(r)}" alt="${esc(alt)}" data-carpeta="${esc(carpeta)}" decoding="async" ${prioridad ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+
+  // Si una foto no carga, se muestra el espacio "Foto aquí" en su lugar.
+  document.addEventListener('error', (e) => {
+    const t = e.target;
+    if (t && t.tagName === 'IMG' && t.dataset.carpeta) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = placeholder(t.dataset.carpeta);
+      t.replaceWith(tmp.firstElementChild);
+    }
+  }, true);
+
+  /* ---------- Estructura común: cabecera, menú, pie ---------- */
+  const NAV = [
+    ['index.html', 'Inicio', 'inicio'],
+    ['tortas.html', 'Tortas', 'tortas'],
+    ['sabores.html', 'Sabores', 'sabores'],
+    ['tardeo.html', 'Tardeo', 'tardeo'],
+    ['nosotros.html', 'Nosotros', 'nosotros'],
+    ['resenas.html', 'Reseñas', 'resenas']
+  ];
+  const actual = (id) => (id === pagina ? ' aria-current="page"' : '');
+
+  document.body.insertAdjacentHTML('afterbegin', `
+    <a class="saltar" href="#principal">Saltar al contenido</a>
+    <header class="cabecera" id="cabecera">
+      <div class="contenedor cabecera__barra">
+        <a class="cabecera__logo" href="index.html" aria-label="${esc(S.nombre)}, ir al inicio">
+          <img src="assets/img/logo-filomena.png" alt="${esc(S.nombre)}" width="928" height="438">
+        </a>
+        <nav class="menu" aria-label="Principal">
+          ${NAV.map(([href, texto, id]) => `<a class="menu__enlace" href="${href}"${actual(id)}>${texto}</a>`).join('')}
+        </nav>
+        <a class="boton boton--mini cabecera__wa" href="${wa()}" target="_blank" rel="noopener">${ICONO_WA}<span>Escríbenos</span></a>
+        <button class="hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil"><span></span><span></span><span></span></button>
+      </div>
+      <div class="progreso" aria-hidden="true"><div class="progreso__linea"></div><img class="progreso__rodillo" src="assets/img/rodillo.png" alt=""></div>
+    </header>
+    <nav class="menu-movil" id="menu-movil" aria-label="Menú móvil">
+      ${NAV.map(([href, texto, id], i) => `<a class="menu-movil__enlace" style="--i:${i}" href="${href}"${actual(id)}>${texto}</a>`).join('')}
+      <a class="boton boton--crema menu-movil__wa" href="${wa()}" target="_blank" rel="noopener">${ICONO_WA}<span>Escríbenos por WhatsApp</span></a>
+    </nav>
+  `);
+
+  const pie = () => `
+    <section class="cierre sobre-oscuro" aria-labelledby="cierre-t">
+      <div class="contenedor">
+        <h2 id="cierre-t">${esc((C.inicio || {}).cierreTitulo)}</h2>
+        <p>${esc((C.inicio || {}).cierreTexto)}</p>
+        <a class="boton boton--crema" href="${wa()}" target="_blank" rel="noopener">${ICONO_WA}<span>Escríbenos por WhatsApp</span></a>
+      </div>
+    </section>
+    <footer class="pie sobre-oscuro">
+      <div class="contenedor pie__grid">
+        <div class="pie__marca">
+          <span class="pie__placa"><img src="assets/img/logo-filomena.png" alt="${esc(S.nombre)}" width="928" height="438" loading="lazy"></span>
+          <p>Repostería artesanal de Cali. Tortas por encargo, entregadas a domicilio en ${esc(S.zonaEntrega)}.</p>
+        </div>
+        <nav class="pie__nav" aria-label="Pie de página">
+          <h2>Explora</h2>
+          <ul class="pie__lista">${NAV.map(([href, texto]) => `<li><a href="${href}">${texto}</a></li>`).join('')}</ul>
+        </nav>
+        <div>
+          <h2>Escríbenos</h2>
+          <ul class="pie__lista">
+            <li><a href="${wa()}" target="_blank" rel="noopener">${ICONO_WA}${esc(S.whatsappVisible)}</a></li>
+            <li><a href="https://instagram.com/${esc(S.instagram)}" target="_blank" rel="noopener">${ICONO_IG}@${esc(S.instagram)}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="contenedor"><p class="pie__legal">© ${new Date().getFullYear()} ${esc(S.nombre)}. ${esc(S.ciudad)}.</p></div>
+    </footer>
+    <a class="boton wa-flotante" href="${wa()}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${ICONO_WA}<span>WhatsApp</span></a>
+  `;
+
+  /* ---------- Dibujos de los sabores ---------- */
+  const MOTIVOS = {
+    cacao: () => `<svg viewBox="0 0 200 200" aria-hidden="true">
+      <g transform="rotate(-25 70 80)"><ellipse cx="70" cy="80" rx="54" ry="33" fill="#7A4535"/><path d="M20 82C50 62 92 100 120 78" fill="none" stroke="#4A2820" stroke-width="5" stroke-linecap="round"/></g>
+      <g transform="rotate(22 132 142)"><ellipse cx="132" cy="142" rx="54" ry="33" fill="#9A5C48"/><path d="M82 144C112 124 152 160 182 138" fill="none" stroke="#6B3A2E" stroke-width="5" stroke-linecap="round"/></g>
+      <circle cx="165" cy="44" r="11" fill="#7A4535"/><circle cx="32" cy="160" r="8" fill="#9A5C48"/></svg>`,
+    naranja: () => {
+      let g = '';
+      for (let k = 0; k < 8; k++) {
+        const a = (k * Math.PI) / 4;
+        g += `<line x1="100" y1="100" x2="${(100 + 78 * Math.cos(a)).toFixed(1)}" y2="${(100 + 78 * Math.sin(a)).toFixed(1)}" stroke="#FFF1D6" stroke-width="5" stroke-linecap="round"/>`;
+      }
+      return `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#FFF1D6"/><circle cx="100" cy="100" r="86" fill="#FFB347"/><circle cx="100" cy="100" r="76" fill="#FFC978"/>${g}<circle cx="100" cy="100" r="7" fill="#FFF1D6"/></svg>`;
+    },
+    vainilla: () => {
+      let p = '';
+      for (let k = 0; k < 5; k++) p += `<ellipse cx="100" cy="54" rx="22" ry="44" fill="#FFFBF2" transform="rotate(${k * 72} 100 100)"/>`;
+      return `<svg viewBox="0 0 200 200" aria-hidden="true">${p}<circle cx="100" cy="100" r="12" fill="#E9C46A"/><path d="M14 196C60 150 112 176 188 118" fill="none" stroke="#5A3320" stroke-width="10" stroke-linecap="round"/></svg>`;
+    },
+    remolino: () => `<svg viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M-10 70C30 -10 70 130 110 60S190 10 215 70" fill="none" stroke="#5A3320" stroke-width="26" stroke-linecap="round"/>
+      <path d="M-10 128C30 62 80 160 120 112S190 76 215 126" fill="none" stroke="#7A4535" stroke-width="14" stroke-linecap="round"/>
+      <circle cx="40" cy="170" r="9" fill="#5A3320"/><circle cx="150" cy="176" r="6" fill="#7A4535"/></svg>`,
+    uvas: () => {
+      const bolas = [[100, 70], [70, 98], [130, 98], [48, 128], [100, 128], [152, 128], [74, 158], [126, 158], [100, 186]];
+      const b = bolas.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="21" fill="#B0446E"/><circle cx="${x - 7}" cy="${y - 7}" r="5" fill="#FFFFFF" opacity=".35"/>`).join('');
+      return `<svg viewBox="0 0 200 220" aria-hidden="true"><path d="M100 50C100 28 118 14 144 18" fill="none" stroke="#9AA05A" stroke-width="6" stroke-linecap="round"/><ellipse cx="136" cy="30" rx="24" ry="12" transform="rotate(-24 136 30)" fill="#8E9A4D"/>${b}</svg>`;
+    }
+  };
+  MOTIVOS.amapola = MOTIVOS.naranja;
+
+  function puntosAmapola() {
+    let semilla = 7;
+    const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+    let d = '';
+    for (let i = 0; i < 46; i++) {
+      const rx = 2 + azar() * 3.2;
+      d += `<ellipse cx="${(azar() * 300).toFixed(1)}" cy="${(azar() * 170).toFixed(1)}" rx="${rx.toFixed(1)}" ry="${(rx * 0.85).toFixed(1)}" fill="#2D2540" opacity=".85"/>`;
+    }
+    return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${d}</svg>`;
+  }
+
+  const tarjetaSabor = (s) => `
+    <article class="sabor" data-observa id="${slugify(s.nombre)}" style="--fondo:${esc(s.fondo)};--tinta:${esc(s.tinta)}">
+      ${s.motivo === 'amapola' ? `<div class="sabor__puntos" aria-hidden="true">${puntosAmapola()}</div>` : ''}
+      ${MOTIVOS[s.motivo] ? `<div class="sabor__motivo" aria-hidden="true">${MOTIVOS[s.motivo]()}</div>` : ''}
+      <div class="sabor__texto">
+        <h2 class="sabor__nombre">${esc(s.nombre)}</h2>
+        <p class="sabor__quote">“${esc(s.quote)}”</p>
+        ${s.nota ? `<p class="sabor__nota">${esc(s.nota)}</p>` : ''}
+      </div>
+    </article>`;
+
+  /* ---------- Tarjetas de torta y visor ---------- */
+  const GRUPOS = {};
+  const tarjetaTorta = (it, i, grupo) => it.vacio
+    ? `<div class="torta torta--vacia revelar" style="--i:${i % 6}"><span class="torta__lienzo">${placeholder(it.carpeta)}</span></div>`
+    : `<button class="torta revelar" type="button" style="--i:${i % 6}" data-grupo="${grupo}" data-i="${i}" aria-label="Ver torta${it.leyenda ? ': ' + esc(it.leyenda) : ''}">
+         <span class="torta__lienzo">${imgTag(it.src, it.leyenda || 'Torta de Filomena Artesana', it.carpeta)}</span>
+         ${it.leyenda ? `<span class="torta__nombre">${esc(it.leyenda)}</span>` : ''}
+       </button>`;
+
+  const aItems = (lista, carpeta) => lista.map((f) => ({ src: f, leyenda: leyenda(f), carpeta }));
+
+  let visor = null;
+  const visorEstado = { lista: [], i: 0 };
+
+  function crearVisor() {
+    visor = document.createElement('dialog');
+    visor.className = 'visor';
+    visor.setAttribute('aria-label', 'Foto de la torta');
+    visor.innerHTML = `
+      <div class="visor__caja">
+        <button class="visor__cerrar" type="button" aria-label="Cerrar">${ICONO_CERRAR}</button>
+        <div class="visor__lienzo"><img alt=""></div>
+        <div class="visor__info">
+          <p class="visor__titulo"></p>
+          <p class="visor__texto">Cada torta se diseña y se hornea por encargo.</p>
+          <a class="boton visor__wa" target="_blank" rel="noopener">${ICONO_WA}<span>Quiero una torta así</span></a>
+          <div class="visor__nav">
+            <button class="redondo visor__prev" type="button" aria-label="Torta anterior">${ICONO_PREV}</button>
+            <button class="redondo visor__sig" type="button" aria-label="Torta siguiente">${ICONO_SIG}</button>
+          </div>
+        </div>
+      </div>`;
+    document.body.append(visor);
+
+    visor.querySelector('.visor__cerrar').addEventListener('click', cerrarVisor);
+    visor.querySelector('.visor__prev').addEventListener('click', () => moverVisor(-1));
+    visor.querySelector('.visor__sig').addEventListener('click', () => moverVisor(1));
+    visor.addEventListener('click', (e) => { if (e.target === visor) cerrarVisor(); });
+    visor.addEventListener('cancel', (e) => { e.preventDefault(); cerrarVisor(); });
+    visor.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') moverVisor(-1);
+      if (e.key === 'ArrowRight') moverVisor(1);
+    });
+  }
+
+  function mostrarVisor(animar) {
+    const it = visorEstado.lista[visorEstado.i];
+    const img = visor.querySelector('.visor__lienzo img');
+    img.src = ruta(it.src);
+    img.alt = it.leyenda || 'Torta de Filomena Artesana';
+    visor.querySelector('.visor__titulo').textContent = it.leyenda || 'Una torta de la casa';
+    visor.querySelector('.visor__wa').href = wa(it.leyenda
+      ? `¡Hola Filomena Artesana! Vi la torta «${it.leyenda}» y quisiera cotizar una parecida.`
+      : S.whatsappMensaje);
+    visor.querySelector('.visor__nav').style.display = visorEstado.lista.length > 1 ? '' : 'none';
+    if (animar && !reduce) {
+      img.animate([{ opacity: 0, transform: 'scale(.95)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.22,1,.36,1)' });
+    }
+  }
+
+  function abrirVisor(lista, i) {
+    if (!visor) crearVisor();
+    visorEstado.lista = lista;
+    visorEstado.i = i;
+    mostrarVisor(false);
+    if (!visor.open) visor.showModal();
+  }
+  function moverVisor(d) {
+    const n = visorEstado.lista.length;
+    visorEstado.i = (visorEstado.i + d + n) % n;
+    mostrarVisor(true);
+  }
+  function cerrarVisor() {
+    if (!visor || !visor.open) return;
+    if (reduce) { visor.close(); return; }
+    visor.classList.add('cerrando');
+    visor.addEventListener('animationend', function fin(e) {
+      if (e.target !== visor) return;
+      visor.removeEventListener('animationend', fin);
+      visor.close();
+      visor.classList.remove('cerrando');
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button.torta[data-grupo]');
+    if (!b) return;
+    const lista = GRUPOS[b.dataset.grupo];
+    if (lista) abrirVisor(lista, Number(b.dataset.i));
+  });
+
+  /* ---------- Páginas ---------- */
+  const cabezaPagina = (T) => `
+    <header class="contenedor cabeza-pagina">
+      <h1 class="titulo-pagina">${esc(T.titulo)}</h1>
+      <p class="subtitulo-script">${esc(T.subtitulo)}</p>
+      <span class="rodillo-linea" aria-hidden="true"></span>
+      <p class="cabeza-pagina__texto">${esc(T.texto)}</p>
+    </header>`;
+
+  const CHISPAS = [
+    [6, 12, 46, -24, '--rosa', 1.2], [14, 62, 34, 18, '--marron', .8], [22, 30, 28, 40, '--rosa-medio', 1.5], [9, 82, 52, -10, '--rosa', .6],
+    [88, 10, 40, 28, '--marron', 1], [80, 38, 54, -32, '--rosa', 1.4], [93, 64, 30, 12, '--rosa-medio', .7], [84, 86, 44, -20, '--marron', 1.1],
+    [30, 8, 32, -12, '--rosa-medio', .9], [70, 6, 36, 20, '--rosa', .5], [27, 88, 36, 30, '--rosa', 1.3], [66, 90, 28, -30, '--rosa-medio', .8]
+  ];
+  const chispas = () => CHISPAS.map(([x, y, w, r, c, v], i) =>
+    `<span class="chispa" style="--x:${x}%;--y:${y}%;--w:${w}px;--r:${r}deg;--c:var(${c});--v:${v};--i:${i}"></span>`).join('');
+
+  function paginaInicio() {
+    const I = C.inicio || {};
+    const ella = fotos('foto-de-ella')[0];
+    const lista = fotos('inicio/tortas-destacadas');
+    const sabores = (C.sabores || {}).lista || [];
+    const tard = C.tardeo || {};
+    const tardeoFoto = fotos('tardeo')[0];
+    const grupo = (I.cinta || []).map((t) => `<span class="cinta__item">${esc(t)}</span><img class="cinta__rodillo" src="assets/img/rodillo.png" alt="">`).join('');
+    const destacadas = lista.length
+      ? (GRUPOS.destacadas = aItems(lista, 'imagenes/inicio/tortas-destacadas'), GRUPOS.destacadas.map((it, i) => tarjetaTorta(it, i, 'destacadas')).join(''))
+      : Array.from({ length: 6 }, (_, i) => tarjetaTorta({ vacio: true, carpeta: 'imagenes/inicio/tortas-destacadas' }, i)).join('');
+
+    return `
+      <section class="hero" aria-label="Presentación">
+        <div class="hero__chispas" aria-hidden="true">${chispas()}</div>
+        <h1 class="sr-only">${esc(S.nombre)}. ${esc(I.frase)}</h1>
+        <img class="hero__logo" src="assets/img/logo-filomena.png" alt="${esc(S.nombre)}" width="928" height="438">
+        <div class="hero__marco">${ella ? imgTag(ella, 'La dueña de ' + S.nombre, 'imagenes/foto-de-ella', true) : placeholder('imagenes/foto-de-ella')}</div>
+        <p class="hero__frase">${esc(I.frase)}</p>
+        <div class="hero__acciones">
+          <a class="boton" href="tortas.html">Ver tortas</a>
+          <a class="boton boton--claro" href="${wa()}" target="_blank" rel="noopener">${ICONO_WA}<span>Escríbenos</span></a>
+        </div>
+      </section>
+
+      <div class="cinta-envoltura" aria-hidden="true"><div class="cinta"><div class="cinta__pista">
+        <div class="cinta__grupo">${grupo}${grupo}</div><div class="cinta__grupo">${grupo}${grupo}</div>
+      </div></div></div>
+
+      <section class="seccion" aria-labelledby="dest-t">
+        <div class="contenedor encabezado-seccion">
+          <h2 class="titulo-seccion" id="dest-t">${esc(I.destacadasTitulo)}</h2>
+          <div class="acciones-seccion">
+            <button class="redondo" type="button" data-tira="-1" aria-label="Anteriores">${ICONO_PREV}</button>
+            <button class="redondo" type="button" data-tira="1" aria-label="Siguientes">${ICONO_SIG}</button>
+            <a class="boton boton--claro boton--mini" href="tortas.html">Ver todas las tortas</a>
+          </div>
+        </div>
+        <div class="tira" id="tira">${destacadas}</div>
+      </section>
+
+      <section class="seccion seccion--rosa" aria-labelledby="sab-t">
+        <div class="contenedor">
+          <div class="encabezado-seccion">
+            <div><h2 class="titulo-seccion" id="sab-t">${esc(I.saboresTitulo)}</h2><p class="texto-seccion">${esc(I.saboresTexto)}</p></div>
+            <a class="boton boton--claro boton--mini" href="sabores.html">Ver todos los sabores</a>
+          </div>
+          <div class="rejilla-pastillas">
+            ${sabores.map((s) => `<a class="pastilla" href="sabores.html#${slugify(s.nombre)}" style="--fondo:${esc(s.fondo)};--tinta:${esc(s.tinta)}">${esc(s.nombre)}</a>`).join('')}
+          </div>
+        </div>
+      </section>
+
+      <section class="seccion seccion--compacta" aria-label="Tardeo">
+        <div class="contenedor">
+          <div class="bloque-tardeo sobre-oscuro">
+            <div>
+              ${tard.estado === 'proximamente' ? '<span class="etiqueta">Próximamente</span>' : ''}
+              <h2>${esc(tard.titulo)}</h2>
+              <p class="subtitulo-script">${esc(tard.subtitulo)}</p>
+              <p class="resumen">${esc(tard.resumen)}</p>
+              <a class="boton boton--crema" href="tardeo.html">Conocer Tardeo</a>
+            </div>
+            <div class="bloque-tardeo__foto">${tardeoFoto ? imgTag(tardeoFoto, 'Tardeo de ' + S.nombre, 'imagenes/tardeo') : placeholder('imagenes/tardeo')}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="seccion" aria-labelledby="pedir-t">
+        <div class="contenedor">
+          <div class="encabezado-seccion"><h2 class="titulo-seccion" id="pedir-t">${esc(I.comoPedirTitulo)}</h2></div>
+          <ol class="pasos">
+            ${(I.pasos || []).map((p) => `<li class="paso"><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p></li>`).join('')}
+          </ol>
+        </div>
+      </section>`;
+  }
+
+  function paginaTortas() {
+    return `${cabezaPagina(C.tortas || {})}
+      <section class="contenedor seccion--compacta" style="padding-bottom:clamp(56px,9vw,112px)" aria-label="Galería de tortas">
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo de torta"></div>
+        <div class="rejilla-tortas" id="rejilla" aria-live="polite"></div>
+      </section>`;
+  }
+
+  function iniciarTortas() {
+    const conFotos = subcarpetas('tortas').filter((g) => g.fotos.length);
+    const vacio = conFotos.length === 0;
+    const cats = vacio
+      ? ['infantiles', 'juveniles', 'adultos', 'eventos-especiales'].map((s) => ({ slug: s, titulo: limpiar(s), fotos: [] }))
+      : conFotos;
+    const filtros = document.getElementById('filtros');
+    const rejilla = document.getElementById('rejilla');
+    let activa = decodeURIComponent(location.hash.slice(1));
+    if (activa !== 'todas' && !cats.some((c) => c.slug === activa)) activa = 'todas';
+
+    function itemsDe(slug) {
+      if (vacio) {
+        const lista = slug === 'todas' ? cats : cats.filter((c) => c.slug === slug);
+        const por = slug === 'todas' ? 2 : 4;
+        return lista.flatMap((c) => Array.from({ length: por }, () => ({ vacio: true, carpeta: `imagenes/tortas/${c.slug}` })));
+      }
+      const colas = (slug === 'todas' ? cats : cats.filter((c) => c.slug === slug))
+        .map((c) => aItems(c.fotos, `imagenes/tortas/${c.slug}`));
+      const salida = [];
+      for (let i = 0; ; i++) {
+        let hay = false;
+        colas.forEach((q) => { if (q[i]) { salida.push(q[i]); hay = true; } });
+        if (!hay) break;
+      }
+      return salida;
+    }
+
+    function pintar() {
+      const items = itemsDe(activa);
+      GRUPOS.tortas = vacio ? [] : items;
+      rejilla.innerHTML = items.map((it, i) => tarjetaTorta(it, i, 'tortas')).join('');
+      observar(rejilla);
+    }
+
+    function pintarFiltros() {
+      if (cats.length < 2) { filtros.hidden = true; return; }
+      const botones = [{ slug: 'todas', titulo: 'Todas' }, ...cats];
+      filtros.innerHTML = botones.map((c) => `<button class="chip" type="button" data-cat="${esc(c.slug)}" aria-pressed="${c.slug === activa}">${esc(c.titulo)}</button>`).join('');
+    }
+
+    filtros.addEventListener('click', (e) => {
+      const b = e.target.closest('.chip');
+      if (!b || b.dataset.cat === activa) return;
+      activa = b.dataset.cat;
+      history.replaceState(null, '', activa === 'todas' ? location.pathname : '#' + activa);
+      filtros.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+      if (reduce) { pintar(); return; }
+      rejilla.classList.add('saliendo');
+      setTimeout(() => { pintar(); rejilla.classList.remove('saliendo'); }, 170);
+    });
+
+    pintarFiltros();
+    pintar();
+  }
+
+  function paginaSabores() {
+    const S2 = C.sabores || {};
+    return `${cabezaPagina(S2)}
+      <section class="contenedor seccion--compacta" style="padding-bottom:clamp(56px,9vw,112px)" aria-label="Lista de sabores">
+        <div class="rejilla-sabores">${(S2.lista || []).map(tarjetaSabor).join('')}</div>
+      </section>`;
+  }
+
+  function paginaTardeo() {
+    const T = C.tardeo || {};
+    const fs = fotos('tardeo');
+    const resto = fs.slice(1);
+    const items = aItems(resto, 'imagenes/tardeo');
+    GRUPOS.tardeo = items;
+    const galeria = fs.length === 0
+      ? Array.from({ length: 3 }, (_, i) => tarjetaTorta({ vacio: true, carpeta: 'imagenes/tardeo' }, i)).join('')
+      : items.map((it, i) => tarjetaTorta(it, i, 'tardeo')).join('');
+    return `
+      <section class="tardeo-hero sobre-oscuro" aria-label="Tardeo">
+        <div class="contenedor tardeo-hero__grid">
+          <div>
+            ${T.estado === 'proximamente' ? '<span class="etiqueta">Próximamente</span>' : ''}
+            <h1 class="titulo-pagina">${esc(T.titulo)}</h1>
+            <p class="subtitulo-script">${esc(T.subtitulo)}</p>
+            <p class="tardeo-hero__resumen">${esc(T.resumen)}</p>
+            <p class="tardeo-hero__detalle">${esc(T.detalle)}</p>
+            <p style="margin-top:28px"><a class="boton boton--crema" href="${wa('¡Hola Filomena Artesana! Quisiera saber más sobre Tardeo.')}" target="_blank" rel="noopener">${ICONO_WA}<span>Pregúntanos por WhatsApp</span></a></p>
+          </div>
+          <div class="plato">${fs[0] ? imgTag(fs[0], 'Tardeo de ' + S.nombre, 'imagenes/tardeo', true) : placeholder('imagenes/tardeo')}</div>
+        </div>
+      </section>
+      ${T.mostrarOpciones ? `
+      <section class="seccion" aria-labelledby="op-t">
+        <div class="contenedor">
+          <div class="encabezado-seccion"><h2 class="titulo-seccion" id="op-t">${esc(T.opcionesTitulo || 'Lo que estamos preparando')}</h2></div>
+          <div class="rejilla-opciones">
+            ${(T.opciones || []).map((o) => `<article class="opcion">${T.opcionesBorrador ? '<span class="opcion__borrador">Borrador</span>' : ''}<h3>${esc(o.titulo)}</h3><p>${esc(o.texto)}</p></article>`).join('')}
+          </div>
+        </div>
+      </section>` : ''}
+      ${fs.length !== 1 ? `
+      <section class="seccion ${T.mostrarOpciones ? 'seccion--rosa' : ''}" aria-label="Fotos de Tardeo">
+        <div class="contenedor galeria">${galeria}</div>
+      </section>` : ''}`;
+  }
+
+  function paginaNosotros() {
+    const N = C.nosotros || {};
+    const ella = fotos('foto-de-ella')[0];
+    return `
+      <section class="seccion" aria-label="Nuestra historia">
+        <div class="contenedor historia">
+          <div class="historia__marco">${ella ? imgTag(ella, 'La dueña de ' + S.nombre, 'imagenes/foto-de-ella', true) : placeholder('imagenes/foto-de-ella')}</div>
+          <div class="historia__texto">
+            <div>
+              <h1 class="titulo-pagina">${esc(N.titulo)}</h1>
+              <p class="subtitulo-script">${esc(N.subtitulo)}</p>
+              <span class="rodillo-linea" aria-hidden="true"></span>
+            </div>
+            ${(N.parrafos || []).map((p) => `<p class="historia__parrafo">${esc(p)}</p>`).join('')}
+          </div>
+        </div>
+      </section>
+      <section class="frase-grande sobre-oscuro" aria-label="Frase"><div class="contenedor"><p>${esc(N.frase)}</p></div></section>
+      <section class="seccion" aria-label="En pocas palabras">
+        <div class="contenedor datos">
+          ${(N.datos || []).map((d) => `<article class="dato"><h3>${esc(d.titulo)}</h3><p>${esc(d.texto)}</p></article>`).join('')}
+        </div>
+      </section>`;
+  }
+
+  function paginaResenas() {
+    const R = C.resenas || {};
+    const lista = R.lista || [];
+    const capturas = fotos('resenas/capturas-de-mensajes');
+    const citas = lista.length
+      ? lista.map((r) => `<figure class="cita"><blockquote class="cita__texto">${esc(r.texto)}</blockquote><figcaption><p class="cita__autor">${esc(r.nombre)}</p>${r.detalle ? `<p class="cita__detalle">${esc(r.detalle)}</p>` : ''}</figcaption></figure>`).join('')
+      : Array.from({ length: 3 }, () => `<figure class="cita cita--vacia"><blockquote class="cita__texto">Reseña aquí: lo que dijo una clienta, entre comillas.</blockquote><figcaption><p class="cita__autor">Nombre</p><p class="cita__detalle">Ocasión. Se edita en contenido/contenido.js</p></figcaption></figure>`).join('');
+    const caps = capturas.length
+      ? capturas.map((f) => `<div class="captura revelar" style="--i:${capturas.indexOf(f) % 6}">${imgTag(f, 'Captura de un mensaje de un cliente', 'imagenes/resenas/capturas-de-mensajes')}</div>`).join('')
+      : Array.from({ length: 4 }, (_, i) => `<div class="captura revelar" style="--i:${i}">${placeholder('imagenes/resenas/capturas-de-mensajes', 'Captura aquí')}</div>`).join('');
+    return `${cabezaPagina(R)}
+      <section class="contenedor seccion--compacta" aria-label="Reseñas">
+        <div class="citas">${citas}</div>
+      </section>
+      <section class="seccion" aria-labelledby="cap-t">
+        <div class="contenedor">
+          <div class="encabezado-seccion"><h2 class="titulo-seccion" id="cap-t">${esc(R.capturasTitulo)}</h2></div>
+          <div class="capturas">${caps}</div>
+        </div>
+      </section>`;
+  }
+
+  const PAGINAS = {
+    inicio: paginaInicio, tortas: paginaTortas, sabores: paginaSabores,
+    tardeo: paginaTardeo, nosotros: paginaNosotros, resenas: paginaResenas
+  };
+
+  /* ---------- Aparecer al hacer scroll ---------- */
+  let io = null;
+  function observar(raiz = document) {
+    const objetivos = raiz.querySelectorAll('.revelar:not(.visible), [data-observa]:not(.visible)');
+    if (reduce || !('IntersectionObserver' in window)) {
+      objetivos.forEach((el) => el.classList.add('visible'));
+      return;
+    }
+    if (!io) {
+      io = new IntersectionObserver((entradas) => {
+        entradas.forEach((en) => {
+          if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    }
+    objetivos.forEach((el) => io.observe(el));
+  }
+
+  /* ---------- Arranque ---------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    const principal = document.getElementById('principal');
+    principal.innerHTML = (PAGINAS[pagina] || paginaInicio)();
+    document.body.insertAdjacentHTML('beforeend', pie());
+
+    if (pagina === 'tortas') iniciarTortas();
+    observar();
+
+    // Flechas de la tira del inicio
+    const tira = document.getElementById('tira');
+    document.querySelectorAll('[data-tira]').forEach((b) => b.addEventListener('click', () => {
+      tira.scrollBy({ left: Number(b.dataset.tira) * tira.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' });
+    }));
+
+    // Ir al sabor indicado en la dirección (sabores.html#vainilla)
+    if (pagina === 'sabores' && location.hash) {
+      const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (el) setTimeout(() => el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 250);
+    }
+
+    // Menú móvil
+    const boton = document.querySelector('.hamburguesa');
+    const alternar = (abrir) => {
+      document.body.classList.toggle('menu-abierto', abrir);
+      boton.setAttribute('aria-expanded', String(abrir));
+      boton.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+    };
+    boton.addEventListener('click', () => alternar(!document.body.classList.contains('menu-abierto')));
+    document.querySelectorAll('.menu-movil a').forEach((a) => a.addEventListener('click', () => alternar(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') alternar(false); });
+    window.matchMedia('(min-width: 1001px)').addEventListener('change', (m) => { if (m.matches) alternar(false); });
+
+    // Scroll: barra de avance, sombra de la cabecera y movimiento suave de las chispas
+    const cab = document.getElementById('cabecera');
+    const hero = document.querySelector('.hero');
+    let pendiente = false;
+    const alScroll = () => {
+      pendiente = false;
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      cab.style.setProperty('--progreso', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+      cab.classList.toggle('cabecera--scroll', y > 8);
+      if (pagina === 'inicio') {
+        document.body.classList.toggle('pasado-hero', y > window.innerHeight * 0.4);
+        if (hero && !reduce && y < window.innerHeight * 1.2) hero.style.setProperty('--py', `${(-y * 0.1).toFixed(1)}px`);
+      }
+    };
+    const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(alScroll); } };
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    alScroll();
+  });
+})();

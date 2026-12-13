@@ -1,0 +1,6 @@
+TORTAS INFANTILES
+Pon aquí las fotos de tortas infantiles (JPG, PNG o WebP).
+El nombre del archivo es el título que se ve en la foto: lucas-9-años.png se muestra como «Lucas 9 años».
+Para elegir el orden, ponle números al inicio: 01-lucas.png, 02-mia.png...
+Si no quieres mostrar una foto todavía, ponle un guion bajo al inicio: _lucas.png
+Formato recomendado: PNG o WebP con fondo transparente, proporción 4:5, mínimo 1000 px de ancho.

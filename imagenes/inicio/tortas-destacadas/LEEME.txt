@@ -1,0 +1,5 @@
+TORTAS DESTACADAS DEL INICIO
+Pon aquí de 3 a 6 tortas para la tira de la página de Inicio.
+Si quieres que una torta salga también en la página Tortas, copia la foto en su carpeta de categoría.
+Orden: por nombre de archivo. Puedes numerarlas: 01-lucas.png, 02-mia.png...
+Formato recomendado: PNG o WebP con fondo transparente, proporción 4:5, mínimo 1000 px de ancho.

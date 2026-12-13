@@ -1,0 +1,4 @@
+CAPTURAS DE MENSAJES
+Pon aquí capturas de pantalla de los mensajes de los clientes (JPG, PNG o WebP).
+ANTES de subirlas: tapa o recorta números de teléfono y apellidos, y pide permiso a la persona.
+Orden: por nombre de archivo (01-, 02-...).

@@ -1,0 +1,5 @@
+TORTAS JUVENILES
+Pon aquí las fotos de tortas para adolescentes y jóvenes (JPG, PNG o WebP).
+El nombre del archivo es el título que se ve en la foto: mia-11-años.png se muestra como «Mia 11 años».
+Orden: por nombre de archivo (puedes numerarlas: 01-, 02-...). Un guion bajo al inicio la esconde: _mia.png
+Formato recomendado: PNG o WebP con fondo transparente, proporción 4:5, mínimo 1000 px de ancho.

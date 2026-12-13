@@ -1,0 +1,4 @@
+FOTOS DEL TARDEO
+Pon aquí las fotos de la nueva línea Tardeo (JPG, PNG o WebP).
+La primera sale grande en la parte de arriba de la página; las demás van en la galería.
+Orden: por nombre de archivo (01-, 02-...).

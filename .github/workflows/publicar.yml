@@ -1,0 +1,50 @@
+# Publica el sitio en GitHub Pages cada vez que subes cambios a la rama "main".
+# Antes de publicar, lee las carpetas de /imagenes para que el sitio sepa qué fotos mostrar.
+#
+# Solo hay que activarlo una vez: en GitHub, Settings > Pages > Source: "GitHub Actions".
+
+name: Publicar sitio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Leer las fotos de las carpetas
+        run: node scripts/generar-imagenes.mjs
+
+      - name: Preparar los archivos del sitio
+        run: |
+          mkdir _sitio
+          rsync -a --exclude='.git' --exclude='.github' --exclude='scripts' --exclude='_sitio' --exclude='LEEME.md' ./ _sitio/
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Subir el sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _sitio
+
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4

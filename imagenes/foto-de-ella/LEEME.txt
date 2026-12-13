@@ -1,0 +1,6 @@
+FOTO DE ELLA
+Pon aquí UNA foto de ella (JPG, PNG o WebP).
+Se usa en el Inicio y en la página Nosotros.
+Si hay varias, el sitio usa la primera por orden alfabético.
+Para cambiarla: borra la anterior y sube la nueva.
+Medidas recomendadas: vertical (proporción 4:5), mínimo 1000 px de ancho.
