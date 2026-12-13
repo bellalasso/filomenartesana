@@ -448,12 +448,4 @@ body.menu-abierto .menu-movil__enlace { opacity: 1; transform: none; transition-
   .boton { font-size: 1rem; }
 }
 
-/* ---------- Respeto a quien prefiere menos movimiento ---------- */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-  /* La cinta es un movimiento lento y suave: se mantiene, pero más despacio. */
-  .cinta__pista { animation: cinta 120s linear infinite !important; }
-  .chispa { opacity: 1; }
-  @view-transition { navigation: none; }
-}
+/* Las animaciones se muestran siempre, también en celulares con "reducir movimiento" (decisión de la dueña del sitio). */

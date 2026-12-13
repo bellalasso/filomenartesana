@@ -10,7 +10,7 @@
   const S = C.sitio || {};
   const IMG = window.IMAGENES || {};
   const pagina = document.body.dataset.pagina || 'inicio';
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = false; // animaciones siempre activas, también en celular
 
   /* ---------- Utilidades ---------- */
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
