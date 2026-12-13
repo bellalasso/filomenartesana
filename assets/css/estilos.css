@@ -319,7 +319,14 @@ body.menu-abierto .menu-movil__enlace { opacity: 1; transform: none; transition-
 @keyframes motivo-flota { from { translate: 0 -6px; rotate: -2deg; } to { translate: 0 8px; rotate: 3deg; } }
 
 .rejilla-pastillas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
-.pastilla { display: flex; align-items: flex-end; aspect-ratio: 1; padding: 16px; border-radius: 28px; background: var(--fondo); color: var(--tinta); font-family: var(--fuente-titulo); font-size: clamp(1.05rem, 1.7vw, 1.3rem); line-height: 1.05; transition: transform .5s var(--ease-resorte), border-radius .6s var(--ease); }
+.pastilla { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; aspect-ratio: 1; padding: 16px; border-radius: 28px; background: var(--fondo); color: var(--tinta); font-family: var(--fuente-titulo); font-size: clamp(1.05rem, 1.7vw, 1.3rem); line-height: 1.05; transition: transform .5s var(--ease-resorte), border-radius .6s var(--ease); }
+.pastilla__nombre { position: relative; z-index: 2; transition: opacity .7s ease, transform .9s var(--ease); }
+.pastilla__motivo { position: absolute; top: -8%; right: -9%; z-index: 1; width: 60%; aspect-ratio: 1; animation: motivo-flota 9s ease-in-out infinite alternate; transition: opacity .8s ease; }
+.pastilla__motivo svg, .pastilla .sabor__puntos svg { display: block; width: 100%; height: 100%; }
+.pastilla .sabor__puntos { z-index: 1; }
+.js .pastilla:not(.visible) .pastilla__motivo, .js .pastilla:not(.visible) .sabor__puntos { opacity: 0; }
+.js .pastilla:not(.visible) .pastilla__nombre { opacity: 0; transform: translateY(10px); }
+.js .pastilla.visible .pastilla__motivo, .js .pastilla.visible .sabor__puntos, .js .pastilla.visible .pastilla__nombre { transition-delay: calc(.25s + var(--i, 0) * .08s); }
 .pastilla:hover { transform: translateY(-6px) rotate(-2deg); border-radius: 44px 14px 44px 14px; }
 
 /* ---------- Tardeo ---------- */

@@ -322,7 +322,7 @@
             <a class="boton boton--claro boton--mini" href="sabores.html">Ver todos los sabores</a>
           </div>
           <div class="rejilla-pastillas">
-            ${sabores.map((s) => `<a class="pastilla" href="sabores.html#${slugify(s.nombre)}" style="--fondo:${esc(s.fondo)};--tinta:${esc(s.tinta)}">${esc(s.nombre)}</a>`).join('')}
+            ${sabores.map((s, i) => `<a class="pastilla" data-observa style="--i:${i};--fondo:${esc(s.fondo)};--tinta:${esc(s.tinta)}" href="sabores.html#${slugify(s.nombre)}">${s.motivo === 'amapola' ? `<span class="sabor__puntos" aria-hidden="true">${puntosAmapola()}</span>` : ''}${MOTIVOS[s.motivo] ? `<span class="pastilla__motivo" aria-hidden="true">${MOTIVOS[s.motivo]()}</span>` : ''}<span class="pastilla__nombre">${esc(s.nombre)}</span></a>`).join('')}
           </div>
         </div>
       </section>
@@ -491,9 +491,10 @@
     const R = C.resenas || {};
     const lista = R.lista || [];
     const capturas = fotos('resenas/capturas-de-mensajes');
-    const citas = lista.length
-      ? lista.map((r) => `<figure class="cita"><blockquote class="cita__texto">${esc(r.texto)}</blockquote><figcaption><p class="cita__autor">${esc(r.nombre)}</p>${r.detalle ? `<p class="cita__detalle">${esc(r.detalle)}</p>` : ''}</figcaption></figure>`).join('')
-      : Array.from({ length: 3 }, () => `<figure class="cita cita--vacia"><blockquote class="cita__texto">Reseña aquí: lo que dijo una clienta, entre comillas.</blockquote><figcaption><p class="cita__autor">Nombre</p><p class="cita__detalle">Ocasión. Se edita en contenido/contenido.js</p></figcaption></figure>`).join('');
+    // Siempre se muestran 4 cuadros: las reseñas reales primero y, mientras falten, cuadros de ejemplo.
+    const vacias = Math.max(0, 4 - lista.length);
+    const citas = lista.map((r) => `<figure class="cita"><blockquote class="cita__texto">${esc(r.texto)}</blockquote><figcaption><p class="cita__autor">${esc(r.nombre)}</p>${r.detalle ? `<p class="cita__detalle">${esc(r.detalle)}</p>` : ''}</figcaption></figure>`).join('')
+      + Array.from({ length: vacias }, () => `<figure class="cita cita--vacia"><blockquote class="cita__texto">Reseña aquí: lo que dijo una clienta.</blockquote><figcaption><p class="cita__autor">Nombre</p><p class="cita__detalle">Ocasión. Se edita en contenido/contenido.js</p></figcaption></figure>`).join('');
     const caps = capturas.length
       ? capturas.map((f) => `<div class="captura revelar" style="--i:${capturas.indexOf(f) % 6}">${imgTag(f, 'Captura de un mensaje de un cliente', 'imagenes/resenas/capturas-de-mensajes')}</div>`).join('')
       : Array.from({ length: 4 }, (_, i) => `<div class="captura revelar" style="--i:${i}">${placeholder('imagenes/resenas/capturas-de-mensajes', 'Captura aquí')}</div>`).join('');
