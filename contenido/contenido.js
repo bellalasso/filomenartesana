@@ -26,7 +26,7 @@ window.CONTENIDO = {
 
   /* ---------- Inicio ---------- */
   inicio: {
-    frase: "Tortas personalizadas, hechas una a una en Cali y Jamundí.",
+    frase: "Tortas personalizadas, horneadas una a una con amor.",
     cinta: ["Hecho a mano", "Solo por encargo", "Entrega a domicilio", "18 años creando celebraciones"],
     destacadasTitulo: "Algunas de nuestras tortas",
     saboresTitulo: "Los sabores de la casa",
