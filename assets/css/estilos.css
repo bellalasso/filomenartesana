@@ -214,12 +214,12 @@ body.menu-abierto .menu-movil__enlace { opacity: 1; transform: none; transition-
 /* ---------- Cinta que se desplaza ---------- */
 .cinta-envoltura { overflow: clip; padding-block: 22px; margin-block: -10px; position: relative; z-index: 3; }
 .cinta { background: var(--rosa); color: var(--crema); overflow: hidden; padding-block: 18px; width: 104%; margin-inline: -2%; rotate: -1.4deg; }
-.cinta__pista { display: flex; width: max-content; animation: cinta 46s linear infinite; }
+.cinta__pista { display: flex; width: max-content; will-change: transform; animation: cinta 46s linear infinite; }
 .cinta:hover .cinta__pista { animation-play-state: paused; }
 .cinta__grupo { display: flex; align-items: center; flex: none; }
 .cinta__item { font-family: var(--fuente-titulo); font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1; white-space: nowrap; }
 .cinta__rodillo { height: 16px; width: auto; margin-inline: clamp(22px, 3vw, 40px); filter: brightness(0) invert(1); opacity: .85; }
-@keyframes cinta { to { transform: translateX(-50%); } }
+@keyframes cinta { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
 
 /* ---------- Foto pendiente ("Foto aquí") ---------- */
 .foto-aqui {
@@ -452,7 +452,8 @@ body.menu-abierto .menu-movil__enlace { opacity: 1; transform: none; transition-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-  .cinta__pista { animation: none; }
+  /* La cinta es un movimiento lento y suave: se mantiene, pero más despacio. */
+  .cinta__pista { animation: cinta 120s linear infinite !important; }
   .chispa { opacity: 1; }
   @view-transition { navigation: none; }
 }
