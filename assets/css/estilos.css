@@ -27,9 +27,6 @@
      Si tus fotos ya traen el fondo liso incluido, usa --foto-ajuste: cover; --foto-margen: 0%; */
   --foto-ajuste: contain;
   --foto-margen: 7%;
-  /* "multiply" hace que el fondo rosa de la foto se funda con el del cuadro y deja ver la sombra del piso.
-     Si tus fotos son PNG sin fondo, puedes poner "normal". */
-  --foto-mezcla: multiply;
 
   --fuente-titulo: 'Lilita One', 'Fredoka', 'Arial Rounded MT Bold', system-ui, sans-serif;
   --fuente-texto: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -245,7 +242,7 @@ body.menu-abierto .menu-movil__enlace { opacity: 1; transform: none; transition-
 .torta__lienzo > img {
   position: absolute; inset: var(--foto-margen); z-index: 1;
   width: calc(100% - 2 * var(--foto-margen)); height: calc(100% - 2 * var(--foto-margen));
-  object-fit: var(--foto-ajuste); mix-blend-mode: var(--foto-mezcla);
+  object-fit: var(--foto-ajuste);
   transition: transform .7s var(--ease);
 }
 /* Sombra suave en el piso: la torta "flota" al pasar el mouse */
