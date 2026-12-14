@@ -40,6 +40,31 @@
   const imgTag = (r, alt, carpeta, prioridad = false) =>
     `<img src="${ruta(r)}" alt="${esc(alt)}" data-carpeta="${esc(carpeta)}" decoding="async" ${prioridad ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
 
+  // Fondo automático: el cuadro de cada torta toma el tono de rosa del fondo de SU foto,
+  // así no se ve un recuadro de otro color. Si la foto es transparente o su fondo no es liso,
+  // se queda el rosa de siempre (--fondo-torta).
+  function fondoDeFoto(img) {
+    const caja = img.closest('.torta__lienzo, .visor__lienzo');
+    if (!caja || !img.naturalWidth) return;
+    try {
+      const W = 48, H = 60;
+      const c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      g.drawImage(img, 0, 0, W, H);
+      const px = [];
+      const toma = (x, y) => { const d = g.getImageData(x, y, 3, 3).data; for (let k = 0; k < d.length; k += 4) px.push([d[k], d[k + 1], d[k + 2], d[k + 3]]); };
+      [[0, 0], [W - 3, 0], [0, H - 3], [W - 3, H - 3], [W / 2 | 0, 0], [0, H / 2 | 0], [W - 3, H / 2 | 0]].forEach(([x, y]) => toma(x, y));
+      if (px.some((q) => q[3] < 250)) { caja.style.background = ''; return; }
+      const med = (i) => px.map((q) => q[i]).sort((a, b) => a - b)[px.length >> 1];
+      const color = [med(0), med(1), med(2)];
+      const lejos = px.some((q) => Math.abs(q[0] - color[0]) + Math.abs(q[1] - color[1]) + Math.abs(q[2] - color[2]) > 45);
+      caja.style.background = lejos ? '' : `rgb(${color.join(',')})`;
+    } catch (e) { /* si el navegador no deja leer la foto, se usa el rosa de siempre */ }
+  }
+  document.addEventListener('load', (e) => { if (e.target && e.target.tagName === 'IMG') fondoDeFoto(e.target); }, true);
+  const fondosYaCargados = () => document.querySelectorAll('.torta__lienzo > img').forEach((im) => { if (im.complete) fondoDeFoto(im); });
+
   // Si una foto no carga, se muestra el espacio "Foto aquí" en su lugar.
   document.addEventListener('error', (e) => {
     const t = e.target;
@@ -565,6 +590,9 @@
     document.querySelectorAll('.menu-movil a').forEach((a) => a.addEventListener('click', () => alternar(false)));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') alternar(false); });
     window.matchMedia('(min-width: 1001px)').addEventListener('change', (m) => { if (m.matches) alternar(false); });
+
+    fondosYaCargados();
+    window.addEventListener('load', fondosYaCargados);
 
     // Scroll: barra de avance, sombra de la cabecera y movimiento suave de las chispas
     const cab = document.getElementById('cabecera');
