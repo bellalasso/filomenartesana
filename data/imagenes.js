@@ -14,7 +14,7 @@ window.IMAGENES = {
   "tortas": [],
   "tortas/adultos": [
     "imagenes/tortas/adultos/02-Angela.webp",
-    "imagenes/tortas/adultos/11-Iniciales doradas.webp",
+    "imagenes/tortas/adultos/11-AJ.webp",
     "imagenes/tortas/adultos/60 and Fabulous.webp",
     "imagenes/tortas/adultos/Flores frescas.webp",
     "imagenes/tortas/adultos/Yadi.webp"
