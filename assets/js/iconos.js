@@ -18,30 +18,33 @@
     corazon: `<path d="M32 56C8 38 10 16 24 14c4-.6 7 1.8 8 5 1-3.2 4-5.6 8-5 14 2 16 24-8 42z"/>`
   };
 
-  // [dibujo, x %, y %, tamaño px, giro °, color, opacidad]
+  // [dibujo, x %, y %, tamaño px, giro °, color, opacidad, celular]
+  // "celular" = [x %, y %, tamaño px] para pantallas pequeñas; si falta, ese ícono no sale en celular.
+  // En celular los íconos van en los costados de la foto y alrededor del logo, chiquitos y suaves.
   // Opacidades bajitas a propósito: se ven como una marca de agua, sin competir con el logo.
   const POSICIONES = [
-    ['batidor', 5, 12, 56, -16, '--rosa', .30],
-    ['cupcake', 14, 58, 58, 8, '--marron', .22],
-    ['rodillo', 21, 30, 72, -32, '--rosa-medio', .90],
-    ['galleta', 8, 80, 50, 14, '--rosa', .26],
-    ['manga', 88, 9, 58, 24, '--marron', .22],
-    ['batidoraPie', 80, 36, 64, 0, '--rosa', .30],
-    ['cerezas', 92, 62, 50, 12, '--rosa-medio', .90],
-    ['cuchara', 84, 84, 62, -28, '--marron', .22],
+    ['batidor', 5, 12, 56, -16, '--rosa', .30, [3, 8, 34]],
+    ['cupcake', 14, 58, 58, 8, '--marron', .22, [2, 51, 42]],
+    ['rodillo', 21, 30, 72, -32, '--rosa-medio', .90, [84, 9, 46]],
+    ['galleta', 8, 80, 50, 14, '--rosa', .26, [4, 66, 36]],
+    ['manga', 88, 9, 58, 24, '--marron', .22, [85, 66, 38]],
+    ['batidoraPie', 73, 42, 64, 0, '--rosa', .30, [85, 34, 42]],
+    ['cerezas', 92, 62, 50, 12, '--rosa-medio', .90, [86, 52, 38]],
+    ['cuchara', 84, 84, 62, -28, '--marron', .22, [10, 91, 38]],
     ['corazon', 29, 8, 34, -10, '--rosa-medio', .90],
     ['corazon', 70, 7, 32, 16, '--rosa', .26],
     ['cerezas', 27, 86, 44, -14, '--rosa', .26],
     ['batidor', 68, 90, 48, 20, '--rosa-medio', .90],
-    ['batidoraMano', 3, 46, 56, -12, '--marron', .22]
+    ['batidoraMano', 27, 52, 56, -12, '--marron', .22, [3, 33, 40]]
   ];
 
-  window.iconosHero = () => POSICIONES.map(([d, x, y, w, r, c, op], i) => {
+  window.iconosHero = () => POSICIONES.map(([d, x, y, w, r, c, op, m], i) => {
     // cada ícono flota y se balancea a su propio ritmo, para que no se muevan todos a la vez
     const flota = (6.5 + (i * 1.3) % 3.5).toFixed(1);
     const balancea = (8 + (i * 1.7) % 4).toFixed(1);
     const v = (0.6 + (i * 0.37) % 1).toFixed(2);
-    return `<span class="icono" style="--x:${x}%;--y:${y}%;--w:${w}px;--r:${r}deg;--c:var(${c});--o:${op};--v:${v};--i:${i};--flota:${flota}s;--balanceo:${balancea}s">` +
+    const movil = m ? ` data-m style="--xm:${m[0]}%;--ym:${m[1]}%;--wm:${m[2]}px;` : ' style="';
+    return `<span class="icono"${movil}--x:${x}%;--y:${y}%;--w:${w}px;--r:${r}deg;--c:var(${c});--o:${op};--v:${v};--i:${i};--flota:${flota}s;--balanceo:${balancea}s">` +
       `<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" focusable="false">${DIBUJOS[d]}</svg></span>`;
   }).join('');
 })();

@@ -207,20 +207,23 @@ body.menu-abierto .menu-movil__enlace { opacity: 1; transform: none; transition-
   color: var(--c); rotate: var(--r);
   transform: translateY(calc(var(--py, 0px) * var(--v, 1)));
   opacity: 0;
+  /* Los tres movimientos empiezan a la vez y desde la posición de reposo, para que no haya saltos. */
   animation:
-    icono-entra 1s var(--ease-resorte) forwards,
-    icono-flota var(--flota, 7s) ease-in-out infinite alternate,
-    icono-balancea var(--balanceo, 9s) ease-in-out infinite alternate;
-  animation-delay: calc(1s + var(--i) * 90ms), calc(1.9s + var(--i) * 90ms), calc(1.9s + var(--i) * 90ms);
+    icono-entra 1.3s var(--ease) both,
+    icono-flota var(--flota, 7s) ease-in-out infinite both,
+    icono-balancea var(--balanceo, 9s) ease-in-out infinite both;
+  animation-delay: calc(1s + var(--i) * 90ms);
 }
 .icono svg { display: block; width: 100%; height: 100%; }
 
-@keyframes icono-entra { from { opacity: 0; scale: .4; } to { opacity: calc(var(--o) * var(--intensidad, 1)); scale: 1; } }
-@keyframes icono-flota { from { translate: 0 -9px; } to { translate: 0 11px; } }
-@keyframes icono-balancea { from { rotate: calc(var(--r) - 7deg); } to { rotate: calc(var(--r) + 7deg); } }
+@keyframes icono-entra { from { opacity: 0; scale: .6; } to { opacity: calc(var(--o) * var(--intensidad, 1)); scale: 1; } }
+@keyframes icono-flota { 0%, 100% { translate: 0 0; } 25% { translate: 0 -9px; } 75% { translate: 0 11px; } }
+@keyframes icono-balancea { 0%, 100% { rotate: var(--r); } 25% { rotate: calc(var(--r) - 7deg); } 75% { rotate: calc(var(--r) + 7deg); } }
 
+/* Celular: los íconos se acomodan alrededor de la foto y del logo (posiciones --xm, --ym, --wm); el resto se esconde. */
 @media (max-width: 640px) {
-  .icono:not(:nth-child(2)):not(:nth-child(4)):not(:nth-child(7)):not(:nth-child(8)) { display: none; }
+  .icono { left: var(--xm); top: var(--ym); width: var(--wm); }
+  .icono:not([data-m]) { display: none; }
 }
 
 /* ---------- Cinta que se desplaza ---------- */
