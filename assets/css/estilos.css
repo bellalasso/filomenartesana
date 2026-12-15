@@ -193,23 +193,35 @@ body.menu-abierto .menu-movil__enlace { opacity: 1; transform: none; transition-
 .hero__frase { position: relative; z-index: 2; max-width: 44ch; text-align: center; font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 600; animation: aparece .8s var(--ease) 1.05s both; }
 .hero__acciones { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; animation: aparece .8s var(--ease) 1.2s both; }
 
-.hero__chispas { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.chispa {
-  position: absolute; left: var(--x); top: var(--y);
-  width: var(--w); height: calc(var(--w) * .34); border-radius: 99px;
-  background: var(--c); rotate: var(--r);
-  transform: translateY(calc(var(--py, 0px) * var(--v, 1)));
-  opacity: 0;
-  animation: chispa-entra .8s var(--ease-resorte) forwards, chispa-flota 6s ease-in-out infinite alternate;
-  animation-delay: calc(1s + var(--i) * 70ms), calc(1.9s + var(--i) * 70ms);
-}
-
 @keyframes logo-entra { from { opacity: 0; transform: translateY(-28px) scale(.9) rotate(-3deg); } to { opacity: 1; transform: none; } }
 @keyframes marco-sube { from { opacity: 0; transform: translateY(70px) scale(.93); } to { opacity: 1; transform: none; } }
 @keyframes foto-asienta { from { transform: scale(1.18); } to { transform: scale(1); } }
 @keyframes aparece { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes chispa-entra { from { opacity: 0; scale: 0; } to { opacity: 1; scale: 1; } }
-@keyframes chispa-flota { from { translate: 0 -7px; } to { translate: 0 9px; } }
+
+/* ---------- Íconos de repostería del Inicio (reemplazan a los sprinkles) ---------- */
+/* --intensidad sube o baja qué tan visibles se ven todos a la vez (1 = normal). */
+.hero__iconos { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.icono {
+  position: absolute; left: var(--x); top: var(--y);
+  width: var(--w); aspect-ratio: 1;
+  color: var(--c); rotate: var(--r);
+  transform: translateY(calc(var(--py, 0px) * var(--v, 1)));
+  opacity: 0;
+  animation:
+    icono-entra 1s var(--ease-resorte) forwards,
+    icono-flota var(--flota, 7s) ease-in-out infinite alternate,
+    icono-balancea var(--balanceo, 9s) ease-in-out infinite alternate;
+  animation-delay: calc(1s + var(--i) * 90ms), calc(1.9s + var(--i) * 90ms), calc(1.9s + var(--i) * 90ms);
+}
+.icono svg { display: block; width: 100%; height: 100%; }
+
+@keyframes icono-entra { from { opacity: 0; scale: .4; } to { opacity: calc(var(--o) * var(--intensidad, 1)); scale: 1; } }
+@keyframes icono-flota { from { translate: 0 -9px; } to { translate: 0 11px; } }
+@keyframes icono-balancea { from { rotate: calc(var(--r) - 7deg); } to { rotate: calc(var(--r) + 7deg); } }
+
+@media (max-width: 640px) {
+  .icono:not(:nth-child(2)):not(:nth-child(4)):not(:nth-child(7)):not(:nth-child(8)) { display: none; }
+}
 
 /* ---------- Cinta que se desplaza ---------- */
 .cinta-envoltura { overflow: clip; padding-block: 22px; margin-block: -10px; position: relative; z-index: 3; }
@@ -447,7 +459,6 @@ body.menu-abierto .menu-movil__enlace { opacity: 1; transform: none; transition-
   .rejilla-pastillas { grid-template-columns: repeat(2, 1fr); }
   .rejilla-tortas { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .torta__nombre { font-size: 1rem; }
-  .chispa:not(:nth-child(2)):not(:nth-child(4)):not(:nth-child(7)):not(:nth-child(8)) { display: none; }
   .wa-flotante { width: 58px; height: 58px; padding: 0; justify-content: center; }
   .wa-flotante span { display: none; }
   .wa-flotante svg { width: 28px; height: 28px; }

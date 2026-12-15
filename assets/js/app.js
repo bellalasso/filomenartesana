@@ -291,14 +291,6 @@
       <p class="cabeza-pagina__texto">${esc(T.texto)}</p>
     </header>`;
 
-  const CHISPAS = [
-    [6, 12, 46, -24, '--rosa', 1.2], [14, 62, 34, 18, '--marron', .8], [22, 30, 28, 40, '--rosa-medio', 1.5], [9, 82, 52, -10, '--rosa', .6],
-    [88, 10, 40, 28, '--marron', 1], [80, 38, 54, -32, '--rosa', 1.4], [93, 64, 30, 12, '--rosa-medio', .7], [84, 86, 44, -20, '--marron', 1.1],
-    [30, 8, 32, -12, '--rosa-medio', .9], [70, 6, 36, 20, '--rosa', .5], [27, 88, 36, 30, '--rosa', 1.3], [66, 90, 28, -30, '--rosa-medio', .8]
-  ];
-  const chispas = () => CHISPAS.map(([x, y, w, r, c, v], i) =>
-    `<span class="chispa" style="--x:${x}%;--y:${y}%;--w:${w}px;--r:${r}deg;--c:var(${c});--v:${v};--i:${i}"></span>`).join('');
-
   function paginaInicio() {
     const I = C.inicio || {};
     const ella = fotos('foto-de-ella')[0];
@@ -313,7 +305,7 @@
 
     return `
       <section class="hero" aria-label="Presentación">
-        <div class="hero__chispas" aria-hidden="true">${chispas()}</div>
+        <div class="hero__iconos" aria-hidden="true">${window.iconosHero ? window.iconosHero() : ''}</div>
         <h1 class="sr-only">${esc(S.nombre)}. ${esc(I.frase)}</h1>
         <img class="hero__logo" src="assets/img/logo-filomena.png" alt="${esc(S.nombre)}" width="928" height="438">
         <div class="hero__marco">${ella ? imgTag(ella, 'La dueña de ' + S.nombre, 'imagenes/foto-de-ella', true) : placeholder('imagenes/foto-de-ella')}</div>
@@ -594,7 +586,7 @@
     fondosYaCargados();
     window.addEventListener('load', fondosYaCargados);
 
-    // Scroll: barra de avance, sombra de la cabecera y movimiento suave de las chispas
+    // Scroll: barra de avance, sombra de la cabecera y movimiento suave de los íconos del fondo
     const cab = document.getElementById('cabecera');
     const hero = document.querySelector('.hero');
     let pendiente = false;
