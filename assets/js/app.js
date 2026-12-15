@@ -40,6 +40,40 @@
   const imgTag = (r, alt, carpeta, prioridad = false) =>
     `<img src="${ruta(r)}" alt="${esc(alt)}" data-carpeta="${esc(carpeta)}" decoding="async" ${prioridad ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
 
+  /* ---------- Tardeo: tarjeta "Próximamente" con una batidora batiendo ----------
+     Sale en lugar de la foto de Tardeo mientras tardeo.estado sea "proximamente" y no haya fotos en imagenes/tardeo.
+     En cuanto subas una foto, la foto reemplaza a la tarjeta. */
+  const BATIDORA_SVG = `<svg class="bm" viewBox="0 0 320 290" aria-hidden="true" focusable="false">
+    <g class="bm__sombra"><ellipse cx="160" cy="282" rx="112" ry="7"/></g>
+    <rect class="bm-c" x="204" y="62" width="44" height="208" rx="16"/>
+    <rect class="bm-c" x="62" y="262" width="196" height="18" rx="9"/>
+    <path class="bm-k" d="M226 158c-9-7-12-12-12-16a5.5 5.5 0 0 1 12-2.6 5.5 5.5 0 0 1 12 2.6c0 4-3 9-12 16z"/>
+    <ellipse class="bm-masa" cx="130" cy="178" rx="56" ry="11"/>
+    <g class="bm__batidor">
+      <rect class="bm-eje" x="126" y="108" width="8" height="30" rx="4"/>
+      <ellipse class="bm-alambre bm-v1" cx="130" cy="156" rx="18" ry="28"/>
+      <ellipse class="bm-alambre bm-v2" cx="130" cy="156" rx="18" ry="28"/>
+      <path class="bm-alambre" d="M130 134v44"/>
+    </g>
+    <path class="bm-masa" d="M74 178a56 11 0 0 0 112 0z"/>
+    <ellipse class="bm-remolino" cx="130" cy="180" rx="38" ry="6"/>
+    <path class="bm-bowl" d="M74 178a56 11 0 0 0 112 0c0 50-22 84-56 84s-56-34-56-84z"/>
+    <g class="bm__cabeza">
+      <rect class="bm-c" x="62" y="40" width="186" height="72" rx="34"/>
+      <circle class="bm-k" cx="92" cy="76" r="8"/>
+    </g>
+    <circle class="bm-gota g1" cx="108" cy="170" r="4.5"/>
+    <circle class="bm-gota g2" cx="150" cy="172" r="3.5"/>
+    <circle class="bm-gota g3" cx="128" cy="170" r="3"/>
+    <circle class="bm-gota g4" cx="166" cy="168" r="4"/>
+    <path class="bm-cora c1" d="M0 6c-5-3.6-6.6-6.4-6.6-8.6a3 3 0 0 1 6.6-1.2 3 3 0 0 1 6.6 1.2c0 2.2-1.6 5-6.6 8.6z"/>
+    <path class="bm-cora c2" d="M0 6c-5-3.6-6.6-6.4-6.6-8.6a3 3 0 0 1 6.6-1.2 3 3 0 0 1 6.6 1.2c0 2.2-1.6 5-6.6 8.6z"/>
+  </svg>`;
+  const PROXIMAMENTE = `<div class="proximamente" role="img" aria-label="Tardeo, próximamente: algo se está cocinando">${BATIDORA_SVG}<p class="proximamente__script">algo se está cocinando</p></div>`;
+  const tardeoVisual = (foto, estado, prioridad = false) =>
+    foto ? imgTag(foto, 'Tardeo de ' + S.nombre, 'imagenes/tardeo', prioridad)
+      : estado === 'proximamente' ? PROXIMAMENTE : placeholder('imagenes/tardeo');
+
   // Fondo automático: el cuadro de cada torta toma el tono de rosa del fondo de SU foto,
   // así no se ve un recuadro de otro color. Si la foto es transparente o su fondo no es liso,
   // se queda el rosa de siempre (--fondo-torta).
@@ -354,7 +388,7 @@
               <p class="resumen">${esc(tard.resumen)}</p>
               <a class="boton boton--crema" href="tardeo.html">Conocer Tardeo</a>
             </div>
-            <div class="bloque-tardeo__foto">${tardeoFoto ? imgTag(tardeoFoto, 'Tardeo de ' + S.nombre, 'imagenes/tardeo') : placeholder('imagenes/tardeo')}</div>
+            <div class="bloque-tardeo__foto">${tardeoVisual(tardeoFoto, tard.estado)}</div>
           </div>
         </div>
       </section>
@@ -461,7 +495,7 @@
             <p class="tardeo-hero__detalle">${esc(T.detalle)}</p>
             <p style="margin-top:28px"><a class="boton boton--crema" href="${wa('¡Hola Filomena Artesana! Quisiera saber más sobre Tardeo.')}" target="_blank" rel="noopener">${ICONO_WA}<span>Pregúntanos por WhatsApp</span></a></p>
           </div>
-          <div class="plato">${fs[0] ? imgTag(fs[0], 'Tardeo de ' + S.nombre, 'imagenes/tardeo', true) : placeholder('imagenes/tardeo')}</div>
+          <div class="plato">${tardeoVisual(fs[0], T.estado, true)}</div>
         </div>
       </section>
       ${T.mostrarOpciones ? `
@@ -473,7 +507,7 @@
           </div>
         </div>
       </section>` : ''}
-      ${fs.length !== 1 ? `
+      ${fs.length > 1 || (fs.length === 0 && T.estado !== 'proximamente') ? `
       <section class="seccion ${T.mostrarOpciones ? 'seccion--rosa' : ''}" aria-label="Fotos de Tardeo">
         <div class="contenedor galeria">${galeria}</div>
       </section>` : ''}`;
@@ -508,23 +542,22 @@
     const R = C.resenas || {};
     const lista = R.lista || [];
     const capturas = fotos('resenas/capturas-de-mensajes');
-    // Siempre se muestran 4 cuadros: las reseñas reales primero y, mientras falten, cuadros de ejemplo.
-    const vacias = Math.max(0, 4 - lista.length);
-    const citas = lista.map((r) => `<figure class="cita"><blockquote class="cita__texto">${esc(r.texto)}</blockquote><figcaption><p class="cita__autor">${esc(r.nombre)}</p>${r.detalle ? `<p class="cita__detalle">${esc(r.detalle)}</p>` : ''}</figcaption></figure>`).join('')
-      + Array.from({ length: vacias }, () => `<figure class="cita cita--vacia"><blockquote class="cita__texto">Reseña aquí: lo que dijo una clienta.</blockquote><figcaption><p class="cita__autor">Nombre</p><p class="cita__detalle">Ocasión. Se edita en contenido/contenido.js</p></figcaption></figure>`).join('');
+    // Solo se muestran las reseñas reales (sin cuadros de ejemplo). Con 1 o 2 reseñas se centran.
+    const citas = lista.map((r) => `<figure class="cita"><blockquote class="cita__texto">${esc(r.texto)}</blockquote><figcaption><p class="cita__autor">${esc(r.nombre)}</p>${r.detalle ? `<p class="cita__detalle">${esc(r.detalle)}</p>` : ''}</figcaption></figure>`).join('');
     const caps = capturas.length
       ? capturas.map((f) => `<div class="captura revelar" style="--i:${capturas.indexOf(f) % 6}">${imgTag(f, 'Captura de un mensaje de un cliente', 'imagenes/resenas/capturas-de-mensajes')}</div>`).join('')
       : Array.from({ length: 4 }, (_, i) => `<div class="captura revelar" style="--i:${i}">${placeholder('imagenes/resenas/capturas-de-mensajes', 'Captura aquí')}</div>`).join('');
     return `${cabezaPagina(R)}
-      <section class="contenedor seccion--compacta" aria-label="Reseñas">
-        <div class="citas">${citas}</div>
-      </section>
+      ${lista.length ? `<section class="contenedor seccion--compacta" aria-label="Reseñas">
+        <div class="citas ${lista.length < 3 ? 'citas--pocas' : ''}">${citas}</div>
+      </section>` : ''}
+      ${/* «Directo desde WhatsApp»: apagado por ahora. Para mostrarlo, pon mostrarCapturas: true en contenido/contenido.js */ R.mostrarCapturas ? `
       <section class="seccion" aria-labelledby="cap-t">
         <div class="contenedor">
           <div class="encabezado-seccion"><h2 class="titulo-seccion" id="cap-t">${esc(R.capturasTitulo)}</h2></div>
           <div class="capturas">${caps}</div>
         </div>
-      </section>`;
+      </section>` : ''}`;
   }
 
   const PAGINAS = {

@@ -70,7 +70,7 @@ window.CONTENIDO = {
     subtitulo: "algo dulce para la tarde",
     resumen: "Una forma nueva de disfrutar nuestros postres sin esperar a una celebración, directo a tu puerta.",
     detalle: "Estamos preparando algo especial para las tardes. Muy pronto te contamos.",
-    mostrarOpciones: true,
+    mostrarOpciones: false,   // las tarjetas «Borrador» quedan escondidas hasta que ella defina la idea (pon true para mostrarlas)
     opcionesTitulo: "Lo que estamos preparando",
     opcionesBorrador: true,
     opciones: [
@@ -104,6 +104,9 @@ window.CONTENIDO = {
     titulo: "Reseñas",
     subtitulo: "lo que dicen de nosotros",
     texto: "Mensajes de quienes ya celebraron con una torta de Filomena.",
+    // «Directo desde WhatsApp»: las capturas de mensajes están apagadas por ahora.
+    // Si luego quieres subir capturas, cambia a true y pon las imágenes en imagenes/resenas/capturas-de-mensajes.
+    mostrarCapturas: false,
     capturasTitulo: "Directo desde WhatsApp",
     lista: [
       { texto: "Fue el éxito de la reunión y no quedó ni una migaja.", nombre: "Orfa Lasso", detalle: "Torta para tardear" },
