@@ -1,6 +1,8 @@
 // Archivo generado automáticamente por scripts/generar-imagenes.mjs. No lo edites a mano.
 window.IMAGENES = {
-  "foto-de-ella": [],
+  "foto-de-ella": [
+    "imagenes/foto-de-ella/Ella.jpg"
+  ],
   "inicio": [],
   "inicio/tortas-destacadas": [
     "imagenes/inicio/tortas-destacadas/01-Mia.png",
