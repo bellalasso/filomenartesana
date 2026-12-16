@@ -254,6 +254,7 @@
     <article class="relleno" data-observa style="--i:${i};--fondo:${esc(r.fondo)};--tinta:${esc(r.tinta)}">
       <div class="relleno__gota" aria-hidden="true">${MOTIVOS.gota()}</div>
       <h3 class="relleno__nombre">${esc(r.nombre)}</h3>
+      ${r.opciones && r.opcionesEtiqueta ? `<p class="relleno__etiqueta">${esc(r.opcionesEtiqueta)}</p>` : ''}
       ${r.opciones ? `<ul class="relleno__opciones">${r.opciones.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
     </article>`;
 

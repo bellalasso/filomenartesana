@@ -505,25 +505,41 @@ body.menu-abierto .menu-movil__enlace { opacity: 1; transform: none; transition-
 .rellenos__cabeza { text-align: center; max-width: 52ch; margin: 0 auto clamp(28px, 4vw, 44px); }
 .rellenos__texto { margin-top: 12px; }
 .rejilla-rellenos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: clamp(12px, 1.8vw, 20px); }
-@media (max-width: 559px) { .rejilla-rellenos { grid-template-columns: 1fr 1fr; } .relleno { min-height: 130px; padding: 14px 16px; } .relleno:has(.relleno__opciones), .relleno--mas { grid-column: span 2; } }
 .relleno {
   position: relative; isolation: isolate; overflow: hidden;
-  min-height: 150px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;
+  min-height: 172px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;
   border-radius: var(--radio-m, 24px); background: var(--rosa-claro); color: var(--tinta);
 }
 .relleno::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--fondo); clip-path: circle(150% at 90% 10%); }
 .js .relleno::before { clip-path: circle(0% at 90% 10%); transition: clip-path 1s var(--ease); transition-delay: calc(var(--i, 0) * .07s); }
 .js .relleno.visible::before { clip-path: circle(150% at 90% 10%); }
-.relleno__gota { position: absolute; top: -6%; right: -4%; z-index: -1; width: 46%; aspect-ratio: 1; animation: motivo-flota 8s ease-in-out infinite alternate; transition: opacity .8s ease; }
+.relleno__gota { position: absolute; top: 8px; right: 8px; z-index: -1; width: 24%; aspect-ratio: 1; animation: motivo-flota 8s ease-in-out infinite alternate; transition: opacity .8s ease; }
 .relleno__gota svg { display: block; width: 100%; height: 100%; }
 .js .relleno:not(.visible) .relleno__gota { opacity: 0; }
 .relleno__nombre { font-family: var(--fuente-titulo); font-size: clamp(1.4rem, 2.4vw, 1.7rem); line-height: 1.05; color: inherit; transition: opacity .7s ease, transform .9s var(--ease); }
 .js .relleno:not(.visible) .relleno__nombre, .js .relleno:not(.visible) .relleno__opciones { opacity: 0; transform: translateY(10px); }
-.relleno__opciones { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; transition: opacity .7s ease .15s, transform .9s var(--ease) .15s; }
+.relleno__etiqueta { margin: 0 0 -2px; font-size: .78rem; font-weight: 600; opacity: .9; }
+.relleno__opciones { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; transition: opacity .7s ease .15s, transform .9s var(--ease) .15s; }
 .relleno__opciones li { padding: 4px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; background: rgba(255, 247, 240, .22); }
 .relleno--mas { background: transparent; border: 2px dashed var(--rosa); color: var(--marron); text-decoration: none; transition: transform .4s var(--ease); }
 .relleno--mas::before { display: none; }
 .relleno--mas:hover { transform: translateY(-4px) rotate(-1deg); }
 .relleno__pista { font-size: .85rem; font-weight: 600; opacity: .85; }
-.relleno:has(.relleno__opciones) .relleno__gota { width: 34%; right: 0; }
-@media (min-width: 560px) { .relleno:has(.relleno__opciones) { grid-column: span 2; } }
+
+/* ---------- Solo celular: sabores de a dos y rellenos más pequeños ---------- */
+@media (max-width: 559px) {
+  .rejilla-sabores { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sabor { min-height: 232px; padding: 14px; border-radius: 26px; }
+  .sabor__nombre { font-size: 1.3rem; }
+  .sabor__quote { margin-top: 8px; font-size: 1.05rem; line-height: 1.15; }
+  .sabor__nota { margin-top: 6px; font-size: .74rem; }
+  .sabor__motivo { top: -8%; right: -12%; width: 70%; }
+  .rejilla-rellenos { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .relleno { min-height: 112px; padding: 12px 14px; border-radius: 18px; gap: 6px; }
+  .relleno__nombre { font-size: 1.1rem; }
+  .relleno__gota { width: 22%; top: 6px; right: 6px; }
+  .relleno__etiqueta { font-size: .68rem; }
+  .relleno__opciones li { padding: 3px 8px; font-size: .68rem; }
+  .relleno--mas { grid-column: span 2; min-height: 0; }
+  .relleno__pista { font-size: .75rem; }
+}

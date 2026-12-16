@@ -78,7 +78,7 @@ window.CONTENIDO = {
       { nombre: "Chocolate", fondo: "#3B1F18", tinta: "#FFF7F0" },
       { nombre: "Queso crema", fondo: "#FBEFD5", tinta: "#3C231E" },
       { nombre: "Limón", fondo: "#F2E04A", tinta: "#3C231E" },
-      { nombre: "Frutos rojos", fondo: "#C0305A", tinta: "#FFF7F0", opciones: ["Mermelada de fresa", "Mermelada de mora", "Mermelada de arándanos"] }
+      { nombre: "Frutos rojos", fondo: "#C0305A", tinta: "#FFF7F0", opcionesEtiqueta: "Mermelada de", opciones: ["Fresa", "Mora", "Arándanos"] }
     ],
     mas: "Pregunta por más",
     masTexto: "Podemos tener otros rellenos. Escríbenos y te contamos.",
