@@ -201,6 +201,42 @@
       return `<svg viewBox="0 0 200 220" aria-hidden="true"><path d="M100 50C100 28 118 14 144 18" fill="none" stroke="#9AA05A" stroke-width="6" stroke-linecap="round"/><ellipse cx="136" cy="30" rx="24" ry="12" transform="rotate(-24 136 30)" fill="#8E9A4D"/>${b}</svg>`;
     }
   };
+  Object.assign(MOTIVOS, {
+    zanahoria: () => `<svg viewBox="0 0 200 200" aria-hidden="true">
+      <g transform="rotate(38 100 100)"><path d="M100 22C130 30 140 70 126 118C116 150 106 176 100 190C94 176 84 150 74 118C60 70 70 30 100 22Z" fill="#F0701F"/>
+      <path d="M82 70H104M78 96H108M86 124H104" stroke="#C4500F" stroke-width="5" stroke-linecap="round"/>
+      <path d="M100 24C86 6 70 2 62 8C76 12 88 20 100 24ZM100 24C100 4 104 -4 114 -6C112 8 106 18 100 24ZM100 24C116 8 134 6 142 12C128 14 112 20 100 24Z" fill="#6E9A3C"/></g></svg>`,
+    corazon: () => `<svg viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M100 176C40 132 18 98 30 66C42 36 84 36 100 66C116 36 158 36 170 66C182 98 160 132 100 176Z" fill="#E43D5B"/>
+      <path d="M52 64C60 52 78 52 88 64" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+      <path d="M44 70C70 92 130 92 156 70" fill="none" stroke="#FFF7F0" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="70" cy="96" r="6" fill="#FFF7F0"/><circle cx="104" cy="104" r="5" fill="#FFF7F0"/><circle cx="136" cy="94" r="6" fill="#FFF7F0"/></svg>`,
+    galleta: () => `<svg viewBox="0 0 200 200" aria-hidden="true">
+      <g transform="rotate(-14 100 100)"><circle cx="100" cy="100" r="78" fill="#2A2A30"/><circle cx="100" cy="100" r="62" fill="none" stroke="#4B4B55" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>
+      <path d="M70 82C84 68 116 68 130 82M66 108C84 96 118 96 134 108M74 132C88 122 112 122 126 132" fill="none" stroke="#4B4B55" stroke-width="5" stroke-linecap="round"/></g>
+      <path d="M118 36C150 30 186 52 182 92C180 112 168 120 160 120L132 80Z" fill="#FFFBF2"/>
+      <circle cx="40" cy="168" r="9" fill="#2A2A30"/><circle cx="64" cy="184" r="6" fill="#FFFBF2"/><circle cx="168" cy="164" r="7" fill="#2A2A30"/></svg>`,
+    banano: () => `<svg viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M44 40C48 112 96 166 168 148C176 146 176 136 168 134C112 128 80 92 74 38C72 30 44 30 44 40Z" fill="#FFD93D"/>
+      <path d="M62 44C68 104 104 146 160 142" fill="none" stroke="#E9B824" stroke-width="6" stroke-linecap="round"/>
+      <path d="M44 40C42 28 50 22 60 24L74 38" fill="#7A5A2B"/><path d="M168 134L178 146" stroke="#5A3320" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="150" cy="52" r="8" fill="#FFF1A8"/><circle cx="178" cy="84" r="5" fill="#FFF1A8"/></svg>`,
+    limon: () => {
+      let g = '';
+      for (let k = 0; k < 8; k++) {
+        const a = (k * Math.PI) / 4;
+        g += `<line x1="100" y1="100" x2="${(100 + 70 * Math.cos(a)).toFixed(1)}" y2="${(100 + 70 * Math.sin(a)).toFixed(1)}" stroke="#F2F7C8" stroke-width="5" stroke-linecap="round"/>`;
+      }
+      return `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#5E9E2E"/><circle cx="100" cy="100" r="84" fill="#F2F7C8"/><circle cx="100" cy="100" r="72" fill="#C9E265"/>${g}<circle cx="100" cy="100" r="9" fill="#F2F7C8"/>
+        <path d="M150 150C170 160 186 176 190 196C170 190 150 176 142 158Z" fill="#FFFFFF" opacity=".92"/><path d="M26 160C40 170 48 184 48 198C36 194 24 182 20 168Z" fill="#FFFFFF" opacity=".92"/></svg>`;
+    },
+    arandanos: () => {
+      const bolas = [[64, 70], [136, 60], [100, 116], [48, 148], [150, 136]];
+      const b = bolas.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="30" fill="#3B4A9C"/><circle cx="${x - 9}" cy="${y - 10}" r="7" fill="#FFFFFF" opacity=".3"/><path d="M${x - 8} ${y + 2}L${x} ${y - 6}L${x + 8} ${y + 2}M${x - 5} ${y + 9}L${x} ${y + 3}L${x + 5} ${y + 9}" fill="none" stroke="#2A346F" stroke-width="3" stroke-linecap="round"/>`).join('');
+      return `<svg viewBox="0 0 200 200" aria-hidden="true">${b}</svg>`;
+    },
+    gota: () => `<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 14C132 64 164 98 164 130A64 64 0 0 1 36 130C36 98 68 64 100 14Z" fill="#FFFFFF" opacity=".24"/><path d="M70 130A32 32 0 0 0 96 162" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".45"/></svg>`
+  });
   MOTIVOS.amapola = MOTIVOS.naranja;
 
   function puntosAmapola() {
@@ -213,6 +249,13 @@
     }
     return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${d}</svg>`;
   }
+
+  const tarjetaRelleno = (r, i) => `
+    <article class="relleno" data-observa style="--i:${i};--fondo:${esc(r.fondo)};--tinta:${esc(r.tinta)}">
+      <div class="relleno__gota" aria-hidden="true">${MOTIVOS.gota()}</div>
+      <h3 class="relleno__nombre">${esc(r.nombre)}</h3>
+      ${r.opciones ? `<ul class="relleno__opciones">${r.opciones.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
+    </article>`;
 
   const tarjetaSabor = (s) => `
     <article class="sabor" data-observa id="${slugify(s.nombre)}" style="--fondo:${esc(s.fondo)};--tinta:${esc(s.tinta)}">
@@ -467,12 +510,34 @@
     pintar();
   }
 
+  function paginaRellenos(R) {
+    if (!R.lista || !R.lista.length) return '';
+    return `
+      <section class="rellenos" id="rellenos" aria-labelledby="rellenos-titulo">
+        <div class="contenedor">
+          <div class="rellenos__cabeza">
+            <h2 class="titulo-seccion" id="rellenos-titulo">${esc(R.titulo)}</h2>
+            <p class="subtitulo-script">${esc(R.subtitulo)}</p>
+            <p class="rellenos__texto">${esc(R.texto)}</p>
+          </div>
+          <div class="rejilla-rellenos">
+            ${R.lista.map(tarjetaRelleno).join('')}
+            <a class="relleno relleno--mas" data-observa style="--i:${R.lista.length}" href="${wa(R.mensajeMas || '')}" target="_blank" rel="noopener">
+              <span class="relleno__nombre">${esc(R.mas || 'Pregunta por más')}</span>
+              <span class="relleno__pista">${esc(R.masTexto || '')}</span>
+            </a>
+          </div>
+        </div>
+      </section>`;
+  }
+
   function paginaSabores() {
     const S2 = C.sabores || {};
     return `${cabezaPagina(S2)}
       <section class="contenedor seccion--compacta" style="padding-bottom:clamp(56px,9vw,112px)" aria-label="Lista de sabores">
         <div class="rejilla-sabores">${(S2.lista || []).map(tarjetaSabor).join('')}</div>
-      </section>`;
+      </section>
+      ${paginaRellenos(C.rellenos || {})}`;
   }
 
   function paginaTardeo() {

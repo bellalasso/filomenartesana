@@ -23,7 +23,7 @@ window.CONTENIDO = {
     cinta: ["Hecho a mano", "Solo por encargo", "Entrega a domicilio", "18 años creando celebraciones"],
     destacadasTitulo: "Algunas de nuestras tortas",
     saboresTitulo: "Los sabores de la casa",
-    saboresTexto: "Seis sabores para elegir. Toca uno para saborearlo con los ojos.",
+    saboresTexto: "Doce sabores para elegir. Toca uno para saborearlo con los ojos.",
     comoPedirTitulo: "Cómo pedir tu torta",
     pasos: [
       { titulo: "Escríbenos por WhatsApp", texto: "Cuéntanos la fecha de tu celebración." },
@@ -55,8 +55,34 @@ window.CONTENIDO = {
       { nombre: "Naranja con amapola", quote: "Cítrico, con un crujido discreto.", fondo: "#EF7F22", tinta: "#3C231E", motivo: "amapola" },
       { nombre: "Vainilla", quote: "Suave como un domingo en casa.", fondo: "#F4DFA8", tinta: "#3C231E", motivo: "vainilla" },
       { nombre: "Vainilla con chocolate", quote: "Para quien no quiere escoger.", fondo: "#EBD09A", tinta: "#3C231E", motivo: "remolino" },
-      { nombre: "Torta envinada", quote: "Vino, frutas y paciencia.", nota: "La torta negra de siempre.", fondo: "#6E1F3B", tinta: "#FFF7F0", motivo: "uvas" }
+      { nombre: "Torta envinada", quote: "Vino, frutas y paciencia.", nota: "La torta negra de siempre.", fondo: "#6E1F3B", tinta: "#FFF7F0", motivo: "uvas" },
+      { nombre: "Zanahoria", quote: "Húmeda, especiada y con sabor a casa.", fondo: "#D9622B", tinta: "#FFF7F0", motivo: "zanahoria" },
+      { nombre: "Red Velvet", quote: "Terciopelo rojo con corazón de crema.", fondo: "#A4162F", tinta: "#FFF7F0", motivo: "corazon" },
+      { nombre: "Cookies and Cream", quote: "Galleta, crema y un antojo que no se va.", fondo: "#3A3A42", tinta: "#FFF7F0", motivo: "galleta" },
+      { nombre: "Banano", quote: "Maduro, dulce y de los de casa.", fondo: "#F6D84C", tinta: "#3C231E", motivo: "banano" },
+      { nombre: "Coco Limón", quote: "Frescura de coco con un guiño de limón.", fondo: "#C9E265", tinta: "#3C231E", motivo: "limon" },
+      { nombre: "Vainilla con arándanos", quote: "Vainilla suave con un toque de fruta.", fondo: "#4C58A6", tinta: "#FFF7F0", motivo: "arandanos" }
     ]
+  },
+
+  /* ---------- Rellenos (aparecen al final de la página Sabores) ----------
+     Para agregar uno: copia una línea, cambia el nombre y los colores.
+     "opciones" es opcional: sirve para mostrar variantes dentro de un relleno. */
+  rellenos: {
+    titulo: "Rellenos",
+    subtitulo: "para sorprender por dentro",
+    texto: "Escoge el relleno que va entre las capas de tu torta.",
+    lista: [
+      { nombre: "Arequipe", fondo: "#C98A3C", tinta: "#3C231E" },
+      { nombre: "Nutella", fondo: "#5A3320", tinta: "#FFF7F0" },
+      { nombre: "Chocolate", fondo: "#3B1F18", tinta: "#FFF7F0" },
+      { nombre: "Queso crema", fondo: "#FBEFD5", tinta: "#3C231E" },
+      { nombre: "Limón", fondo: "#F2E04A", tinta: "#3C231E" },
+      { nombre: "Frutos rojos", fondo: "#C0305A", tinta: "#FFF7F0", opciones: ["Mermelada de fresa", "Mermelada de mora", "Mermelada de arándanos"] }
+    ],
+    mas: "Pregunta por más",
+    masTexto: "Podemos tener otros rellenos. Escríbenos y te contamos.",
+    mensajeMas: "¡Hola Filomena Artesana! Quisiera saber qué otros rellenos tienen."
   },
 
   /* ---------- Tardeo ----------
