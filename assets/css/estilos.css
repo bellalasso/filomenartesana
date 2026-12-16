@@ -543,3 +543,18 @@ body.menu-abierto .menu-movil__enlace { opacity: 1; transform: none; transition-
   .relleno--mas { grid-column: span 2; min-height: 0; }
   .relleno__pista { font-size: .75rem; }
 }
+
+/* ---------- Rellenos en el Inicio ---------- */
+.mini-rellenos { margin-top: clamp(22px, 3.5vw, 36px); text-align: center; }
+.mini-rellenos__titulo { font-family: var(--fuente-script); font-size: clamp(1.5rem, 2.6vw, 2rem); color: var(--marron); }
+.mini-rellenos__fila { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.mini-relleno {
+  position: relative; display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 999px;
+  background: var(--fondo); color: var(--tinta); font-family: var(--fuente-titulo); font-size: 1.05rem; text-decoration: none;
+  box-shadow: 0 3px 0 rgba(60, 35, 30, .22); transition: transform .4s var(--ease), box-shadow .4s var(--ease), opacity .7s ease;
+}
+.mini-relleno:hover { transform: translateY(-3px) rotate(-1.5deg); box-shadow: 0 6px 0 rgba(60, 35, 30, .22); }
+.mini-relleno--mas { background: transparent; color: var(--marron); border: 2px dashed var(--rosa); box-shadow: none; }
+.js .mini-relleno:not(.visible) { opacity: 0; transform: translateY(10px) scale(.94); }
+.js .mini-relleno { transition-delay: calc(var(--i, 0) * .08s); }
+@media (max-width: 559px) { .mini-relleno { padding: 8px 16px; font-size: .95rem; } }

@@ -23,7 +23,11 @@ window.CONTENIDO = {
     cinta: ["Hecho a mano", "Solo por encargo", "Entrega a domicilio", "18 años creando celebraciones"],
     destacadasTitulo: "Algunas de nuestras tortas",
     saboresTitulo: "Los sabores de la casa",
-    saboresTexto: "Doce sabores para elegir. Toca uno para saborearlo con los ojos.",
+    saboresTexto: "Algunos de nuestros sabores. Toca uno para saborearlo con los ojos.",
+    // Cuáles sabores y rellenos se ven en el Inicio (escribe los nombres tal cual están en las listas de abajo).
+    saboresInicio: ["Chocolate", "Red Velvet", "Vainilla", "Zanahoria", "Cookies and Cream", "Naranja"],
+    rellenosTitulo: "Y rellenos para sorprender por dentro",
+    rellenosInicio: ["Arequipe", "Nutella", "Queso crema", "Frutos rojos"],
     comoPedirTitulo: "Cómo pedir tu torta",
     pasos: [
       { titulo: "Escríbenos por WhatsApp", texto: "Cuéntanos la fecha de tu celebración." },

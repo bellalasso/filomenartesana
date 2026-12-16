@@ -373,7 +373,12 @@
     const I = C.inicio || {};
     const ella = fotos('foto-de-ella')[0];
     const lista = fotos('inicio/tortas-destacadas');
-    const sabores = (C.sabores || {}).lista || [];
+    const todosSabores = (C.sabores || {}).lista || [];
+    const sabores = (I.saboresInicio || []).length
+      ? I.saboresInicio.map((n) => todosSabores.find((x) => x.nombre === n)).filter(Boolean)
+      : todosSabores.slice(0, 6);
+    const todosRellenos = (C.rellenos || {}).lista || [];
+    const rellenosIni = (I.rellenosInicio || []).map((n) => todosRellenos.find((x) => x.nombre === n)).filter(Boolean);
     const tard = C.tardeo || {};
     const tardeoFoto = fotos('tardeo')[0];
     const grupo = (I.cinta || []).map((t) => `<span class="cinta__item">${esc(t)}</span><img class="cinta__rodillo" src="assets/img/rodillo.png" alt="">`).join('');
@@ -419,6 +424,14 @@
           <div class="rejilla-pastillas">
             ${sabores.map((s, i) => `<a class="pastilla" data-observa style="--i:${i};--fondo:${esc(s.fondo)};--tinta:${esc(s.tinta)}" href="sabores.html#${slugify(s.nombre)}">${s.motivo === 'amapola' ? `<span class="sabor__puntos" aria-hidden="true">${puntosAmapola()}</span>` : ''}${MOTIVOS[s.motivo] ? `<span class="pastilla__motivo" aria-hidden="true">${MOTIVOS[s.motivo]()}</span>` : ''}<span class="pastilla__nombre">${esc(s.nombre)}</span></a>`).join('')}
           </div>
+          ${rellenosIni.length ? `
+          <div class="mini-rellenos">
+            <p class="mini-rellenos__titulo">${esc(I.rellenosTitulo || 'Rellenos')}</p>
+            <div class="mini-rellenos__fila">
+              ${rellenosIni.map((r, i) => `<a class="mini-relleno" data-observa style="--i:${i};--fondo:${esc(r.fondo)};--tinta:${esc(r.tinta)}" href="sabores.html#rellenos">${esc(r.nombre)}</a>`).join('')}
+              <a class="mini-relleno mini-relleno--mas" data-observa style="--i:${rellenosIni.length}" href="sabores.html#rellenos">y más</a>
+            </div>
+          </div>` : ''}
         </div>
       </section>
 
