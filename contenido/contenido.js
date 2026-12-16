@@ -27,7 +27,7 @@ window.CONTENIDO = {
     // Cuáles sabores y rellenos se ven en el Inicio (escribe los nombres tal cual están en las listas de abajo).
     saboresInicio: ["Chocolate", "Red Velvet", "Vainilla", "Zanahoria", "Cookies and Cream", "Naranja"],
     rellenosTitulo: "Y rellenos para sorprender por dentro",
-    rellenosInicio: ["Arequipe", "Nutella", "Queso crema", "Frutos rojos"],
+    rellenosInicio: ["Arequipe", "Nutella", "Crema de limón", "Frutos rojos"],
     comoPedirTitulo: "Cómo pedir tu torta",
     pasos: [
       { titulo: "Escríbenos por WhatsApp", texto: "Cuéntanos la fecha de tu celebración." },
@@ -80,7 +80,7 @@ window.CONTENIDO = {
       { nombre: "Arequipe", fondo: "#C98A3C", tinta: "#3C231E" },
       { nombre: "Nutella", fondo: "#5A3320", tinta: "#FFF7F0" },
       { nombre: "Chocolate", fondo: "#3B1F18", tinta: "#FFF7F0" },
-      { nombre: "Queso crema", fondo: "#FBEFD5", tinta: "#3C231E" },
+      { nombre: "Crema de limón", fondo: "#FBF1C2", tinta: "#3C231E" },
       { nombre: "Limón", fondo: "#F2E04A", tinta: "#3C231E" },
       { nombre: "Frutos rojos", fondo: "#C0305A", tinta: "#FFF7F0", opcionesEtiqueta: "Mermelada de", opciones: ["Fresa", "Mora", "Arándanos"] }
     ],
