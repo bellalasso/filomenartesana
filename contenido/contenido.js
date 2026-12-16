@@ -81,7 +81,6 @@ window.CONTENIDO = {
       { nombre: "Nutella", fondo: "#5A3320", tinta: "#FFF7F0" },
       { nombre: "Chocolate", fondo: "#3B1F18", tinta: "#FFF7F0" },
       { nombre: "Crema de limón", fondo: "#FBF1C2", tinta: "#3C231E" },
-      { nombre: "Limón", fondo: "#F2E04A", tinta: "#3C231E" },
       { nombre: "Frutos rojos", fondo: "#C0305A", tinta: "#FFF7F0", opcionesEtiqueta: "Mermelada de", opciones: ["Fresa", "Mora", "Arándanos"] }
     ],
     mas: "Pregunta por más",
